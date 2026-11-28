@@ -206,8 +206,8 @@ export const cases: CaseStudy[] = [
     liveUrl: 'https://olearys.be/gent/nl-be',
     image: olearys,
     summary: {
-      nl: 'Van één website voor iedereen naar aparte, duidelijke beslistrajecten voor B2C-bezoekers en B2B-organisatoren bij O’Learys Gent.',
-      en: 'From one website for everyone to separate, clear decision paths for B2C visitors and B2B organisers at O’Learys Ghent.',
+      nl: 'De volledige online flow van O’Learys Gent opgezet, van advertenties en landingspagina’s tot funnels en e-mailmarketing, met aparte trajecten voor B2C-bezoekers en B2B-organisatoren.',
+      en: 'The full online flow of O’Learys Ghent set up, from ads and landing pages to funnels and email marketing, with separate paths for B2C visitors and B2B organisers.',
     },
     situation: {
       nl: 'O’Learys biedt een breed aanbod aan activiteiten, arrangementen en doelgroepen, van een avondje bowling met vrienden tot een volledig bedrijfsevent. Die breedte is een sterkte, maar maakt het ook lastig voor een bezoeker om snel de juiste keuze te maken.',
@@ -218,8 +218,8 @@ export const cases: CaseStudy[] = [
       en: 'The website contains many activities, packages and audiences, but B2C visitors and business organisers each need a different decision journey.',
     },
     role: {
-      nl: 'Ik werk aan de online digitale kant van O’Learys: B2C- en B2B-landingspagina’s, funnels, campagnes, tracking en conversie.',
-      en: 'I work on the digital side of O’Learys: B2C and B2B landing pages, funnels, campaigns, tracking and conversion.',
+      nl: 'Ik heb de volledige online flow van O’Learys opgezet, van advertentie tot e-mail: Meta- en Google-campagnes, B2C- en B2B-landingspagina’s, funnels, e-mailmarketing, tracking en conversie.',
+      en: 'I set up the full online flow of O’Learys, from ad to email: Meta and Google campaigns, B2C and B2B landing pages, funnels, email marketing, tracking and conversion.',
     },
     built: {
       nl: [
@@ -230,7 +230,7 @@ export const cases: CaseStudy[] = [
         'Vertrouwenselementen en sociale bewijskracht in de structuur',
         'Afstemming van Meta- en Google-campagnes op de juiste pagina',
         'Trackingstructuur',
-        'Strategie voor e-mailflows',
+        'E-mailflows die boekingen en aanvragen opvolgen',
       ],
       en: [
         'B2C landing-page structure',
@@ -240,7 +240,7 @@ export const cases: CaseStudy[] = [
         'Trust elements and social proof built into the structure',
         'Alignment of Meta and Google campaigns to the right page',
         'Tracking structure',
-        'Email-flow strategy',
+        'Email flows that follow up bookings and requests',
       ],
     },
     measurement: {

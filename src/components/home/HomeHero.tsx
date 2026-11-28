@@ -28,8 +28,6 @@ const COPY = {
     proofTitle: 'Pinacello · online omzet',
     proofChip: 'Echte cijfers',
     proofRevenue: 'groei in online omzet',
-    proofVideoLead: '20 verkopen',
-    proofVideoRest: 'uit één organische video',
     proofLink: 'Lees de case',
     formNote: 'helemaal gratis :)',
     videoHeading: 'Zo helpen we kmo’s groeien',
@@ -49,8 +47,6 @@ const COPY = {
     proofTitle: 'Pinacello · online revenue',
     proofChip: 'Real figures',
     proofRevenue: 'growth in online revenue',
-    proofVideoLead: '20 sales',
-    proofVideoRest: 'from one organic video',
     proofLink: 'Read the case',
     formNote: 'completely free :)',
     videoHeading: 'How we help small businesses grow',
@@ -152,25 +148,6 @@ export default function HomeHero() {
                     {[28, 34, 31, 42, 48, 57, 63, 72].map((h, i) => <i key={i} style={{ height: `${h}%`, animationDelay: `${1.1 + i * 0.06}s` }} />)}
                   </span>
                   <span className="hc-more">{t.proofLink}<ChevronRight size={15} aria-hidden="true" /></span>
-                </span>
-              </Link>
-            </motion.div>
-          </motion.div>
-
-          <motion.div className="hc-ping" style={reduce ? undefined : { x: nearX, y: nearY }}>
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 30, rotate: -9 }}
-              animate={{ opacity: 1, y: 0, rotate: -3 }}
-              transition={{ type: 'spring', stiffness: 120, damping: 14, delay: 1.25 }}
-            >
-              <Link to="/cases/pinacello" className="vs-proof-video-link">
-                <span className="vs-proof-thumb">
-                  <img src="/images/ads/pinacello-personal.jpg" alt="" width={120} height={150} loading="eager" decoding="async" />
-                  <span className="vs-proof-play" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 2.5v9l7.5-4.5Z" fill="currentColor" /></svg></span>
-                </span>
-                <span className="vs-proof-video-text">
-                  <strong>{t.proofVideoLead}</strong>
-                  <span>{t.proofVideoRest}</span>
                 </span>
               </Link>
             </motion.div>

@@ -79,7 +79,7 @@ function Screen({ kind, lang, tags, c }: { kind: CaseScreen; lang: Lang; tags: s
       <div className="cs-mock cs-mock--ad">
         <div className="cs-mock-head"><span className="cs-ava">{name.charAt(0)}</span><p><b>{name}</b><span>{nl ? 'Gesponsord' : 'Sponsored'}</span></p></div>
         <div className="cs-mock-media"><img src={art.still ?? art.site} alt="" width={360} height={270} loading="lazy" decoding="async" /><span className="cs-play-s"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 2.5v9l7.5-4.5Z" fill="currentColor" /></svg></span></div>
-        <div className="cs-mock-foot"><span className="cs-mock-caption"><b>{name}</b>{site && <em>{site}</em>}</span><span className="cs-mock-btn">{nl ? 'Shop nu' : 'Shop now'}</span></div>
+        <div className="cs-mock-foot"><span className="cs-mock-caption"><b>{name}</b>{site && <em>{site}</em>}</span><span className="cs-mock-btn">{c.slug === 'olearys' ? (nl ? 'Reserveer' : 'Book now') : nl ? 'Shop nu' : 'Shop now'}</span></div>
       </div>
     )
   }
@@ -179,7 +179,9 @@ function ExtraScreen({ kind, nl, art, name, site, slug }: { kind: CaseScreen; nl
     )
   }
   if (kind === 'repeat') {
-    const rows = nl ? ['Welkom', 'Hoe gaat het?', 'Tijd om bij te vullen'] : ['Welcome', 'How is it going?', 'Time to restock']
+    const rows = slug === 'olearys'
+      ? (nl ? ['Bevestiging', 'Herinnering', 'Kom nog eens langs'] : ['Confirmation', 'Reminder', 'Come back soon'])
+      : nl ? ['Welkom', 'Hoe gaat het?', 'Tijd om bij te vullen'] : ['Welcome', 'How is it going?', 'Time to restock']
     return (
       <ol className="cs-mock cs-mock--route">
         {rows.map((row, i) => (
