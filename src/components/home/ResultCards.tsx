@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react'
-import { Flag, Leaf, ShoppingBag } from 'lucide-react'
+import { Dumbbell, Flag, Leaf, ShoppingBag, Trophy } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { cases } from '../../data/cases'
 import { RESULTS, type Figure } from '../../data/workResults'
@@ -13,21 +13,23 @@ import { EASE, VIEWPORT } from '../brand/motion'
 const COPY = {
   nl: {
     title: [{ text: 'Wat onze klanten' }, { text: 'bereikten', tone: 'accent' as const }],
-    lead: 'Alleen cijfers die de cases zelf publiceren. Waar nog geen gevalideerd cijfer is, tonen we er geen.',
+    lead: 'Vijf samenwerkingen die vandaag allemaal lopen. We tonen alleen cijfers die de cases zelf publiceren; waar nog geen gevalideerd cijfer is, tonen we er geen.',
+    live: 'Lopende samenwerking',
     all: 'Bekijk alle cases',
     read: 'Lees de case',
   },
   en: {
     title: [{ text: 'What our clients' }, { text: 'achieved', tone: 'accent' as const }],
-    lead: 'Only figures the cases publish themselves. Where there is no validated figure yet, we show none.',
+    lead: 'Five collaborations, all running today. We only show figures the cases publish themselves; where there is no validated figure yet, we show none.',
+    live: 'Ongoing collaboration',
     all: 'View all cases',
     read: 'Read the case',
   },
 }
 
 /**
- * The three cards. Figures come from workResults.ts, the same ones the case pages state. E-Kart has no
- * validated figure yet, so its card names the two audiences of the work instead of a number.
+ * One card per case, all of them running collaborations. Figures come from workResults.ts, the same ones
+ * the case pages state. Cases without a validated figure yet name the work itself instead of a number.
  */
 const CARDS: { slug: string; icon: typeof Flag; line: Record<'nl' | 'en', string>; figures: Figure[] }[] = [
   { slug: 'pinacello', icon: ShoppingBag, line: { nl: 'Online omzet meer dan verdubbeld', en: 'Online revenue more than doubled' }, figures: RESULTS.pinacello },
@@ -38,9 +40,21 @@ const CARDS: { slug: string; icon: typeof Flag; line: Record<'nl' | 'en', string
     line: { nl: 'Van zin in een race naar een boeking', en: 'From the thrill of racing to a booking' },
     figures: [{ text: { nl: 'B2C + B2B', en: 'B2C + B2B' }, label: { nl: 'rijders en bedrijfsgroepen, elk met een eigen route', en: 'drivers and company groups, each with their own route' } }],
   },
+  {
+    slug: 'olearys',
+    icon: Trophy,
+    line: { nl: 'De volledige flow, van advertentie tot e-mail', en: 'The full flow, from ad to email' },
+    figures: [{ text: { nl: 'Ads → e-mail', en: 'Ads → email' }, label: { nl: 'advertenties, landingspagina’s, funnels en e-mailmarketing', en: 'ads, landing pages, funnels and email marketing' } }],
+  },
+  {
+    slug: 'healthfactor',
+    icon: Dumbbell,
+    line: { nl: 'Een gezicht bij de gym', en: 'A face behind the gym' },
+    figures: [{ text: { nl: 'Persoonlijk', en: 'Personal' }, label: { nl: 'videoadvertentie, gefilmd in de gym', en: 'video ad, filmed in the gym' } }],
+  },
 ]
 
-/** The published results as three tall cards: the client, the outcome in one line, the figures, and the client's site on a stack of paper. */
+/** Every case as a tall card: the client, the outcome in one line, the figures, and the client's site on a stack of paper. */
 export default function ResultCards() {
   const { lang } = useLang()
   const t = COPY[lang]
@@ -64,7 +78,7 @@ export default function ResultCards() {
             <motion.li key={card.slug} {...rise(0.3 + i * 0.12)}>
               <Link to={`/cases/${card.slug}`} className={`rc-card rc-card--${i}`} onClick={() => trackEvent('case_viewed', { case: card.slug, placement: 'home_bento' })}>
                 <span className="rc-top">
-                  <span className="rc-name"><b>{study.name}</b><span>{card.line[lang]}</span></span>
+                  <span className="rc-name"><em className="rc-live"><i aria-hidden="true" />{t.live}</em><b>{study.name}</b><span>{card.line[lang]}</span></span>
                   <span className="rc-mark" aria-hidden="true"><Icon size={20} strokeWidth={1.6} /></span>
                 </span>
                 <span className={`rc-stats${card.figures.length === 1 ? ' rc-stats--one' : ''}`}>

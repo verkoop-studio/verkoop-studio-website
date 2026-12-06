@@ -160,7 +160,7 @@ export const cases: CaseStudy[] = [
     slug: 'healthfactor',
     name: 'Healthfactor',
     sector: { nl: 'Fitness · Persoonlijke videoadvertenties', en: 'Fitness · Personal video ads' },
-    status: 'showcase',
+    status: 'ongoing',
     image: healthfactor,
     video: '/videos/ads/healthfactor-personal.mp4',
     videoPoster: '/images/ads/healthfactor-personal.jpg',
