@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react'
 import { ChevronDown, CircleCheck, Megaphone, ShoppingBag, Sparkles } from 'lucide-react'
-import team from '../../assets/studio-flyers-640.webp'
+import stef from '../../assets/stef-desk-640.webp'
+import tanguy from '../../assets/studio-flyers-640.webp'
 import { caseHeadline, getCase } from '../../data/cases'
 import { whatsappHref } from '../../data/contact'
 import { trackEvent } from '../../lib/analytics'
@@ -178,12 +179,13 @@ function SoftwarePanel({ lang, onNavigate, reduce, item }: { lang: Lang; onNavig
   )
 }
 
-/** Agency: the team photo with a hand note, and the links with their one-line notes. */
+/** Agency: a photo of each of the two with a hand note, and the links with their one-line notes. */
 function AgencyPanel({ group, lang, onNavigate, item }: { group: MenuGroup; lang: Lang; onNavigate: () => void; item: Variants }) {
   return (
     <div className="vs-mega-agency">
       <motion.div className="vs-mega-photo" variants={item}>
-        <img src={team} alt="" width={320} height={400} loading="lazy" decoding="async" />
+        <img className="vs-mega-photo-a" src={stef} alt="" width={320} height={400} loading="lazy" decoding="async" />
+        <img className="vs-mega-photo-b" src={tanguy} alt="" width={320} height={400} loading="lazy" decoding="async" />
         <HandNote point="down-left" className="vs-mega-photo-note">{PANEL_COPY[lang].us}</HandNote>
       </motion.div>
       <ul className="vs-mega-agency-list">
