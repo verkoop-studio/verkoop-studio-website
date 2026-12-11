@@ -58,8 +58,8 @@ test('every page embeds the shared CSS and deprioritizes hydration download', as
   }
 })
 
-test('home and academy heroes show the video without loading a player before interaction', async () => {
-  for (const [file, heroClass] of [['dist/index.html', 'studio-hero[^"]*'], ['dist/academy/index.html', 'ac-hero ac-wrap']]) {
+test('the home hero shows the video without loading a player before interaction', async () => {
+  for (const [file, heroClass] of [['dist/index.html', 'studio-hero[^"]*']]) {
     const html = await readFile(file, 'utf8')
     const hero = html.match(new RegExp(`<section class="${heroClass}"[\\s\\S]*?<\\/section>`))?.[0]
     assert(hero, file)

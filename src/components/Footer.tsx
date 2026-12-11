@@ -27,7 +27,7 @@ const COPY = {
     contact: 'Contact', reply: 'Antwoord binnen 24 uur', where: 'Lochristi, België',
     blog: 'Nieuw op de blog', allPosts: 'Alle artikels',
     services: 'Diensten', agency: 'Agency', legal: 'Juridisch', privacy: 'Privacy', terms: 'Voorwaarden',
-    agencyLinks: [['De agency', '/agency'], ['Cases', '/cases'], ['Academy', '/academy'], ['Blog', '/blog'], ['Groeianalyse', '/funnel-audit']],
+    agencyLinks: [['De agency', '/agency'], ['Cases', '/cases'], ['Blog', '/blog'], ['Groeianalyse', '/funnel-audit']],
     hand: 'gebouwd in Lochristi, met veel koffie :)', entity: 'TanguyDeBee BV · BE 1002.613.972', lang: 'Taal',
   },
   en: {
@@ -37,13 +37,13 @@ const COPY = {
     contact: 'Contact', reply: 'Reply within 24 hours', where: 'Lochristi, Belgium',
     blog: 'New on the blog', allPosts: 'All articles',
     services: 'Services', agency: 'Agency', legal: 'Legal', privacy: 'Privacy', terms: 'Terms',
-    agencyLinks: [['The agency', '/agency'], ['Cases', '/cases'], ['Academy', '/academy'], ['Blog', '/blog'], ['Growth analysis', '/funnel-audit']],
+    agencyLinks: [['The agency', '/agency'], ['Cases', '/cases'], ['Blog', '/blog'], ['Growth analysis', '/funnel-audit']],
     hand: 'built in Lochristi, with lots of coffee :)', entity: 'TanguyDeBee BV · BE 1002.613.972', lang: 'Language',
   },
 }
 
 /** Pages that already end in their own form or call to action do not get the band on top of it. */
-const NO_BAND = /^\/(contact|crm|performance|academy|gratis-website|funnel-audit|cases\/.+|[a-z-]+-ads|landing-pages|funnels|ecommerce-conversie|ai-automatiseringen|distributie|email-marketing|data-analytics|websites|software)\/?$/
+const NO_BAND = /^\/(contact|crm|performance|gratis-website|funnel-audit|cases\/.+|[a-z-]+-ads|landing-pages|funnels|ecommerce-conversie|ai-automatiseringen|distributie|email-marketing|data-analytics|websites|software)\/?$/
 
 const LETTERS = 'verkoop'.split('')
 

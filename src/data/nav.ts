@@ -7,8 +7,6 @@ export interface NavItem {
   href: string
 }
 
-const academy: NavItem = { label: { nl: 'Academy', en: 'Academy' }, href: '/academy' }
-
 export const navItems: NavItem[] = [
   { label: { nl: 'Home', en: 'Home' }, href: '/' },
   { label: { nl: 'Resultaten', en: 'Results' }, href: '/#resultaten' },
@@ -67,7 +65,7 @@ export const menuTabs: MenuTab[] = [
       {
         label: { nl: 'Resultaten', en: 'Results' },
         links: [
-          caseStudy('pinacello', { nl: '+120% online omzet voor een webshop', en: '+120% online revenue for an online store' }),
+          caseStudy('pinacello', { nl: 'ROAS 7,87 voor een webshop', en: 'ROAS 7.87 for an online store' }),
           caseStudy('e-kart', { nl: 'Indoor karting voor rijders en bedrijven', en: 'Indoor karting for drivers and companies' }),
           caseStudy('nooms', { nl: 'Voorverkoop uitverkocht via influencers', en: 'Pre-sale sold out through influencers' }),
           caseStudy('healthfactor', { nl: 'Persoonlijke videoadvertentie voor een gym', en: 'A personal video ad for a gym' }),
@@ -138,7 +136,6 @@ export const menuTabs: MenuTab[] = [
         label: { nl: 'Over Verkoop Studio', en: 'About Verkoop Studio' },
         links: [
           { title: { nl: 'Over ons', en: 'About us' }, note: { nl: 'De mensen achter Verkoop Studio', en: 'The people behind Verkoop Studio' }, href: '/agency' },
-          { title: academy.label, note: { nl: '1-op-1 lessen in Meta Ads en Google Ads', en: '1-to-1 lessons in Meta Ads and Google Ads' }, href: academy.href },
           { title: { nl: 'Blog', en: 'Blog' }, note: { nl: 'Praktische artikelen over marketing', en: 'Practical articles on marketing' }, href: '/blog' },
           { title: { nl: 'Groeianalyse', en: 'Growth analysis' }, note: { nl: 'Zie waar je onderweg klanten verliest', en: 'See where you lose customers on the way' }, href: '/funnel-audit' },
         ],

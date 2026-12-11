@@ -272,7 +272,7 @@ export default function CaseTemplate({ c, content: k }: { c: CaseStudy; content:
                 transition={{ type: 'spring', stiffness: 110, damping: 15, delay: i * 0.12 }}
               >
                 <span className="cs-stat-value">
-                  {stat.value !== undefined ? <RollingNumber value={stat.value} prefix={stat.prefix} suffix={stat.suffix} /> : stat.text?.[lang]}
+                  {stat.value !== undefined ? <RollingNumber value={stat.value} prefix={stat.prefix} suffix={stat.suffix} separator={lang === 'nl' ? ',' : '.'} /> : stat.text?.[lang]}
                 </span>
                 <span className="cs-stat-label">{stat.label[lang]}</span>
                 <StatIcon icon={stat.icon} />

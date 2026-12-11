@@ -2,8 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useCallback, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { useLang } from '../i18n/LanguageContext'
-import { captureAttribution, getGa4Context, trackAcademyConversion, trackEvent, trackLeadConversion } from '../lib/analytics'
-import { recordAcademyPopup } from '../lib/academy-popup'
+import { captureAttribution, getGa4Context, trackEvent, trackLeadConversion } from '../lib/analytics'
 import SuccessCheck from './brand/SuccessCheck'
 import Burst from './brand/forms/Burst'
 import Field from './brand/forms/Field'
@@ -22,12 +21,11 @@ function companyFrom(email: string) {
   return domain.includes('.') && !FREE_MAIL.test(domain) ? domain : ''
 }
 
-export default function HeroRequestForm({ kind, onSuccess }: { kind: 'plan' | 'lesson'; onSuccess?: (name: string) => void }) {
+export default function HeroRequestForm({ onSuccess }: { onSuccess?: (name: string) => void }) {
   const { lang } = useLang()
   const reduce = useReducedMotion()
   const nl = lang === 'nl'
-  const lesson = kind === 'lesson'
-  const formId = lesson ? 'academy-free-lesson' : 'home-free-plan'
+  const formId = 'home-free-plan'
   const [status, setStatus] = useState<'idle' | 'pending' | 'success'>('idle')
   const [error, setError] = useState('')
   const [attempted, setAttempted] = useState(false)
@@ -37,8 +35,8 @@ export default function HeroRequestForm({ kind, onSuccess }: { kind: 'plan' | 'l
   const submissionId = useRef('')
   const pending = useRef(false)
   const started = useRef(false)
-  const title = lesson ? (nl ? 'Vraag je gratis les aan.' : 'Request your free lesson.') : (nl ? 'Krijg je gratis groeiplan.' : 'Get your free growth plan.')
-  const success = lesson ? (nl ? 'Stef neemt contact op om je gratis les in te plannen.' : 'Stef will contact you to schedule your free lesson.') : (nl ? 'We nemen contact op om jouw bedrijf te bespreken en je gratis groeiplan uit te werken.' : 'We’ll contact you to discuss your business and prepare your free growth plan.')
+  const title = nl ? 'Krijg je gratis groeiplan.' : 'Get your free growth plan.'
+  const success = nl ? 'We nemen contact op om jouw bedrijf te bespreken en je gratis groeiplan uit te werken.' : 'We’ll contact you to discuss your business and prepare your free growth plan.'
   const onValidChange = useCallback((name: string, ok: boolean) => setValid((prev) => (prev[name] === ok ? prev : { ...prev, [name]: ok })), [])
   const done = FIELDS.filter((name) => valid[name]).length
   const ready = done === FIELDS.length
@@ -63,21 +61,17 @@ export default function HeroRequestForm({ kind, onSuccess }: { kind: 'plan' | 'l
       submissionId.current ||= crypto.randomUUID()
       const attribution = captureAttribution()
       const ga4 = await getGa4Context()
-      const response = await fetch(lesson ? '/api/academy' : '/api/lead', {
+      const response = await fetch('/api/lead', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(25_000),
         body: JSON.stringify({ naam, email, telefoon, form_id: formId, submission_id: submissionId.current,
           company_website: data.get('company_website'), lang, attribution, ga4,
-          ...(lesson ? { request_type: 'free_lesson' } : {
-            doel: 'Gratis groeiplan', uitdaging: 'Aanvraag voor een gratis groeiplan; bedrijfsdoelen te bespreken tijdens de opvolging.',
-          }),
+          doel: 'Gratis groeiplan', uitdaging: 'Aanvraag voor een gratis groeiplan; bedrijfsdoelen te bespreken tijdens de opvolging.',
         }),
       })
       const receipt = await response.json()
       if (!response.ok || receipt.ok !== true) throw new Error('capture_failed')
       trackEvent('form_submitted', { form_id: formId, ...attribution })
-      if (lesson) trackAcademyConversion(receipt, submissionId.current, formId)
-      else trackLeadConversion(receipt, submissionId.current, formId)
-      recordAcademyPopup(true)
+      trackLeadConversion(receipt, submissionId.current, formId)
       setStatus('success'); onSuccess?.(naam.split(/\s+/)[0])
     } catch {
       setError(nl ? 'Versturen lukt even niet. Je gegevens staan er nog. Probeer opnieuw of mail stef@verkoop.studio.' : 'We couldn’t send your request. Your details are still here. Try again or email stef@verkoop.studio.')
@@ -136,17 +130,16 @@ export default function HeroRequestForm({ kind, onSuccess }: { kind: 'plan' | 'l
               {error && <p className="hero-request-error" role="alert">{error}</p>}
               <SubmitButton
                 state={status === 'pending' ? 'pending' : ready ? 'ready' : 'locked'}
-                label={lesson ? (nl ? 'Vraag mijn gratis les aan' : 'Request my free lesson') : (nl ? 'Vraag mijn gratis plan aan' : 'Request my free plan')}
+                label={nl ? 'Vraag mijn gratis plan aan' : 'Request my free plan'}
                 pendingLabel={nl ? 'Even geduld…' : 'Sending…'}
               />
             </form>
-            <p className="hero-request-note">{lesson ? (nl ? 'Stef contacteert je om je gratis les te plannen.' : 'Stef will contact you to schedule your free lesson.') : (nl ? 'We contacteren je om je gratis groeiplan uit te werken.' : 'We’ll contact you to prepare your free growth plan.')} <Link to="/privacy">{nl ? 'Privacybeleid' : 'Privacy policy'}</Link></p>
+            <p className="hero-request-note">{nl ? 'We contacteren je om je gratis groeiplan uit te werken.' : 'We’ll contact you to prepare your free growth plan.'} <Link to="/privacy">{nl ? 'Privacybeleid' : 'Privacy policy'}</Link></p>
           </motion.div>
         )}
       </AnimatePresence>
     </section>
   )
-  if (lesson) return card
   return (
     <div className="vs-form-duo">
       {card}

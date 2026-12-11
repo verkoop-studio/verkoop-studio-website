@@ -288,7 +288,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
       {slug === 'meta-ads' ? (
         <section className="vs-wrap vs-section" aria-labelledby="service-proof">
           <Link to="/cases/pinacello" className="sv-proof sv-proof--video" onClick={() => trackEvent('case_viewed', { case: 'pinacello', placement: 'service_page' })}>
-            <span className="sv-proof-work"><WorkResult slug="pinacello" lang={lang} index={1} link={false} /></span>
+            <span className="sv-proof-work"><WorkResult slug="pinacello" lang={lang} index={2} link={false} /></span>
             <span className="sv-proof-copy">
               <span className="vs-label">{t.proofLabel} · {PROOF[lang].short}</span>
               <span id="service-proof" className="sv-proof-title">{PROOF[lang].lead} <span className="vs-mark"><span className="vs-mark-bg" aria-hidden="true" />{PROOF[lang].figure}</span></span>
@@ -343,7 +343,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
         { question: { nl: 'Wat krijg ik precies?', en: 'What exactly do I get?' }, answer: { nl: service.deliverables.nl.join('. ') + '.', en: service.deliverables.en.join('. ') + '.' } },
         { question: { nl: 'Hoe pakken jullie het aan?', en: 'How do you go about it?' }, answer: { nl: service.process.nl.join(' '), en: service.process.en.join(' ') } },
         faqItems[extra.faq],
-        faqItems[14],
+        faqItems[13],
       ]} />
 
       <section className="vs-wrap vs-section sv-next" aria-label={t.nextLabel}>

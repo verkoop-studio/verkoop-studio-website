@@ -12,7 +12,7 @@ test('llms.txt is a plain-text site summary an assistant can read in one request
   assert.doesNotMatch(text.slice(0, 500), /<html/i)
   assert.ok(Buffer.byteLength(text) > 4000)
   assert.ok(Buffer.byteLength(text) <= 20_000)
-  for (const fact of ['€1.500', '€2.500', '€4.000', 'stef@verkoop.studio', 'Lochristi', 'https://verkoop.studio/google-ads', 'https://verkoop.studio/academy', 'https://verkoop.studio/cases/pinacello']) {
+  for (const fact of ['€1.500', '€2.500', '€4.000', 'stef@verkoop.studio', 'Lochristi', 'https://verkoop.studio/google-ads', 'https://verkoop.studio/cases/pinacello']) {
     assert.ok(text.includes(fact), fact)
   }
   assert.doesNotMatch(text, /pursuit/i)

@@ -32,7 +32,7 @@ const COPY = {
  * the case pages state. Cases without a validated figure yet name the work itself instead of a number.
  */
 const CARDS: { slug: string; icon: typeof Flag; line: Record<'nl' | 'en', string>; figures: Figure[] }[] = [
-  { slug: 'pinacello', icon: ShoppingBag, line: { nl: 'Online omzet meer dan verdubbeld', en: 'Online revenue more than doubled' }, figures: RESULTS.pinacello },
+  { slug: 'pinacello', icon: ShoppingBag, line: { nl: 'Online verkoop als vaste inkomstenbron', en: 'Online sales as a steady income stream' }, figures: RESULTS.pinacello.slice(0, 2) },
   { slug: 'nooms', icon: Leaf, line: { nl: 'Pre-sale volledig uitverkocht', en: 'Pre-sale sold out completely' }, figures: RESULTS.nooms },
   {
     slug: 'e-kart',
@@ -84,7 +84,7 @@ export default function ResultCards() {
                 <span className={`rc-stats${card.figures.length === 1 ? ' rc-stats--one' : ''}`}>
                   {card.figures.map((figure) => (
                     <span className="rc-stat" key={figure.label.en}>
-                      <b>{figure.text ? figure.text[lang] : <RollingNumber value={figure.value ?? 0} prefix={figure.prefix} suffix={figure.suffix} />}</b>
+                      <b>{figure.text ? figure.text[lang] : <RollingNumber value={figure.value ?? 0} prefix={figure.prefix} suffix={figure.suffix} separator={lang === 'nl' ? ',' : '.'} />}</b>
                       <span>{figure.label[lang]}</span>
                     </span>
                   ))}

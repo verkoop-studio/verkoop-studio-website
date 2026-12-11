@@ -4,16 +4,16 @@ import { trackEvent } from '../../lib/analytics'
 import { Go } from '../brand/Arrow'
 import Reveal from '../brand/Reveal'
 
-/** Only figures the cases publish (cases.ts): Pinacello's revenue and organic video, the Nooms pre-sale. */
+/** Only figures the cases publish (cases.ts): Pinacello's ROAS and first-month growth, the Nooms pre-sale. */
 const STATS = {
   nl: [
-    { slug: 'pinacello', figure: '+120%', label: 'online omzet', name: 'Pinacello' },
-    { slug: 'pinacello', figure: '20', label: 'verkopen uit één organische video', name: 'Pinacello' },
+    { slug: 'pinacello', figure: '7,87', label: 'ROAS over 30 dagen', name: 'Pinacello' },
+    { slug: 'pinacello', figure: '+120%', label: 'online omzet in de eerste maand', name: 'Pinacello' },
     { slug: 'nooms', figure: 'Uitverkocht', label: 'pre-sale via influencer marketing', name: 'Nooms' },
   ],
   en: [
-    { slug: 'pinacello', figure: '+120%', label: 'online revenue', name: 'Pinacello' },
-    { slug: 'pinacello', figure: '20', label: 'sales from one organic video', name: 'Pinacello' },
+    { slug: 'pinacello', figure: '7.87', label: 'ROAS over 30 days', name: 'Pinacello' },
+    { slug: 'pinacello', figure: '+120%', label: 'online revenue in the first month', name: 'Pinacello' },
     { slug: 'nooms', figure: 'Sold out', label: 'pre-sale via influencer marketing', name: 'Nooms' },
   ],
 }

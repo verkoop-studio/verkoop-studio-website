@@ -35,7 +35,6 @@ const COPY = {
     routes: 'Rechtstreeks contact',
     where: 'Lochristi, België',
     faq: 'Vragen vooraf',
-    academy: ['Je wilt Meta ads leren met', 'een begeleid leertraject', 'Naar de academy'],
     package: ['Je wilt meer weten over', 'Pakketten bekijken'],
   },
   en: {
@@ -54,7 +53,6 @@ const COPY = {
     routes: 'Direct contact',
     where: 'Lochristi, Belgium',
     faq: 'Questions first',
-    academy: ['You want to learn Meta ads with', 'a guided learning track', 'Back to the academy'],
     package: ['You’re interested in', 'View packages'],
   },
 }
@@ -67,7 +65,6 @@ export default function Contact() {
   const [ready, setReady] = useState(false)
   useEffect(() => { setReady(true) }, [])
   const selectedPackage = ready ? pricingTiers.find(tier => tier.key === params.get('pakket')) : undefined
-  const academyInterest = ready && params.get('interesse') === 'academy'
   const platformNames = { overview: lang === 'nl' ? 'onze klantenplatforms' : 'our client platforms', crm: 'Sales CRM', dashboard: lang === 'nl' ? 'het marketingdashboard' : 'the marketing dashboard' }
   const platformKey = ready ? params.get('platform') : null
   const selectedPlatform = platformKey && Object.hasOwn(platformNames, platformKey) ? platformNames[platformKey as keyof typeof platformNames] : undefined
@@ -82,9 +79,6 @@ export default function Contact() {
           <motion.p className="vs-label" {...arrive(0)}>{t.label}</motion.p>
           <SplitHeadline as="h1" id="contact-title" className="vs-h1 ct-h1" parts={selectedPlatform ? t.platformTitle : t.title} onMount />
           <motion.p className="vs-lead" {...arrive(0.55)}>{selectedPlatform ? t.platformBody(selectedPlatform) : t.body}</motion.p>
-          {academyInterest && !selectedPackage && !selectedPlatform && (
-            <p className="ct-context">{t.academy[0]} <strong>{t.academy[1]}</strong>. <TextLink to="/academy">{t.academy[2]}</TextLink></p>
-          )}
           {selectedPackage && (
             <p className="ct-context">{t.package[0]} <strong>{selectedPackage.name[lang]}</strong>. <TextLink to="/#groeipakketten">{t.package[1]}</TextLink></p>
           )}
@@ -116,12 +110,12 @@ export default function Contact() {
           <QualificationForm
             id="audit-formulier-contact"
             preview
-            inquiryContext={selectedPlatform ? `Platform: ${selectedPlatform}` : selectedPackage ? `Pakket: ${selectedPackage.name[lang]}` : academyInterest ? 'Academy: begeleid Meta Ads-leertraject' : undefined}
+            inquiryContext={selectedPlatform ? `Platform: ${selectedPlatform}` : selectedPackage ? `Pakket: ${selectedPackage.name[lang]}` : undefined}
           />
         </div>
       </section>
 
-      <FaqList id="contact-faq" title={t.faq} items={[faqItems[14], faqItems[11], faqItems[10]]} lang={lang} lede={false} />
+      <FaqList id="contact-faq" title={t.faq} items={[faqItems[13], faqItems[11], faqItems[10]]} lang={lang} lede={false} />
 
       <section className="vs-wrap ct-proof" aria-label={t.proof}>
         <span className="ct-proof-label">{t.proof}</span>

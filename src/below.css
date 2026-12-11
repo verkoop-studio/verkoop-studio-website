@@ -2036,7 +2036,6 @@ a:hover .vs-poster-shot--work .wk-cursor i { animation: wk-press 0.6s ease-out 3
 .sv-src-logo { width: 16px; height: 16px; flex: none; object-fit: contain; }
 .pp-name { display: inline-flex; align-items: center; gap: 9px; }
 .pp-name .vs-clogo { width: 18px; height: 18px; }
-.ac-tracking-sources span { display: inline-flex; align-items: center; gap: 6px; }
 .sl-label { display: inline-flex; align-items: center; gap: 0.32em; }
 .sl-label .vs-clogo { width: 1.05em; height: 1.05em; }
 

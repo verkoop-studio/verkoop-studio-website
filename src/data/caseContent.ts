@@ -30,15 +30,15 @@ export interface CaseContent {
 /** Page copy for the rebuilt case pages. Figures are the published ones in cases.ts; nothing else is claimed. */
 export const caseContent: Record<CaseSlug, CaseContent> = {
   pinacello: {
-    seoTitle: { nl: 'Pinacello case: +120% online omzet', en: 'Pinacello case: +120% online revenue' },
+    seoTitle: { nl: 'Pinacello case: ROAS 7,87 voor een webshop', en: 'Pinacello case: ROAS 7.87 for an online store' },
     headline: { nl: ['Van aandacht naar', 'aankoop.'], en: ['From attention to', 'purchase.'] },
     lead: {
-      nl: 'Campagnes, content en een webshop die samenwerken. Voor Pinacello leverde dat +120% online omzet op.',
-      en: 'Campaigns, content and a webshop working together. For Pinacello that meant +120% online revenue.',
+      nl: 'Campagnes, content en een webshop die samenwerken. Voor Pinacello werd online verkoop zo een vaste inkomstenbron, met een ROAS van 7,87.',
+      en: 'Campaigns, content and a webshop working together. For Pinacello that turned online sales into a steady income stream, at a ROAS of 7.87.',
     },
     stats: [
-      { value: 120, prefix: '+', suffix: '%', label: { nl: 'online omzet', en: 'online revenue' }, icon: 'spark' },
-      { value: 20, label: { nl: 'verkopen uit één organische video', en: 'sales from one organic video' }, icon: 'play' },
+      { value: 7.87, label: { nl: 'ROAS over 30 dagen', en: 'ROAS over 30 days' }, icon: 'spark' },
+      { value: 120, prefix: '+', suffix: '%', label: { nl: 'online omzet in de eerste maand', en: 'online revenue in the first month' }, icon: 'spark' },
       { text: { nl: 'Doorlopend', en: 'Ongoing' }, label: { nl: 'samenwerking', en: 'collaboration' }, icon: 'pulse' },
     ],
     challenge: {
@@ -80,8 +80,8 @@ export const caseContent: Record<CaseSlug, CaseContent> = {
       note: { nl: 'dit leverde 20 verkopen op :)', en: 'this brought in 20 sales :)' },
     },
     evidence: {
-      nl: 'Gepubliceerd resultaat: +120% online omzet en 20 verkopen uit één organische video. Meetperiode, vergelijkingsbasis en attributie zijn nog niet gepubliceerd.',
-      en: 'Published result: +120% online revenue and 20 sales from one organic video. Reporting period, baseline and attribution are not yet published.',
+      nl: 'Gepubliceerd resultaat: ROAS 7,87 over 30 dagen, afgelezen op 11 december 2026 in het Verkoop Studio Performance-dashboard van Pinacello. ROAS is hier de netto winkelomzet zonder btw, gedeeld door de advertentiekosten op twee platformen. De break-even ROAS is 2,86. De +120% online omzet is de groei in de eerste maand; de vergelijkingsbasis daarvan is niet gepubliceerd. De 20 verkopen komen uit één organische video.',
+      en: 'Published result: ROAS 7.87 over 30 days, read on 11 December 2026 in Pinacello’s Verkoop Studio Performance dashboard. ROAS here is net store revenue excluding VAT, divided by ad spend on two platforms. The break-even ROAS is 2.86. The +120% online revenue is the growth in the first month; its baseline is not published. The 20 sales come from one organic video.',
     },
     closing: {
       title: { nl: 'Waar laat jouw webshop kansen liggen?', en: 'Where could your webshop do more?' },

@@ -59,25 +59,12 @@ export const legalDocuments = {
         title: { nl: 'Nieuwsbrief', en: 'Newsletter' },
         paragraphs: {
           nl: [
-            'De nieuwsbrief op de site en in de footer van de academy vraagt je e-mailadres, een expliciet vak voor toestemming, en je taal. Resend bewaart dat adres met die toestemming, in een segment.',
+            'De nieuwsbrief op de site vraagt je e-mailadres, een expliciet vak voor toestemming, en je taal. Resend bewaart dat adres met die toestemming, in een segment.',
             'Dit steunt op je toestemming. Je trekt ze in via stef@verkoop.studio. Via dat adres, en via deze pagina, vraag je ook inzage of verwijdering.',
           ],
           en: [
-            'The newsletter on the site and in the academy footer asks for your email address, an explicit consent tick, and your language. Resend stores that address with that consent, in a segment.',
+            'The newsletter on the site asks for your email address, an explicit consent tick, and your language. Resend stores that address with that consent, in a segment.',
             'This relies on your consent. You withdraw it by emailing stef@verkoop.studio. You use that address, and this page, to ask for access or deletion too.',
-          ],
-        },
-      },
-      {
-        title: { nl: 'Academy', en: 'Academy' },
-        paragraphs: {
-          nl: [
-            'Voor de academy zijn naam, e-mailadres en telefoon verplicht. Waar het formulier erom vraagt, zijn bedrijf, website, je niveau met Meta ads, het maandelijkse advertentiebudget, een vraag en een apart nieuwsbriefvak optioneel. Het doel is de kennismaking die je vroeg, en de opvolging daarvan. Er gaat een welkomstmail uit. De aanmelding kan in het CRM staan wanneer die koppeling aanstaat.',
-            'Het infovenster van de academy vraagt alleen een e-mailadres en stuurt één informatiemail. Dat is geen nieuwsbrief en het maakt geen belafspraak.',
-          ],
-          en: [
-            'For the academy, name, email address and phone are required. Where the form asks for them, company, website, your level with Meta ads, the monthly ad budget, a question and a separate newsletter tick are optional. The purpose is the introductory call you asked for, and follow-up on that request. A welcome email is sent. The signup can be stored in the CRM when that connection is on.',
-            'The academy information popup asks for an email address only and sends one information email. It is not a newsletter and it does not book a call.',
           ],
         },
       },
@@ -85,12 +72,12 @@ export const legalDocuments = {
         title: { nl: 'Meting', en: 'Measurement' },
         paragraphs: {
           nl: [
-            'De site vraagt geen cookietoestemming voordat deze tools starten. Ze dienen om bezoeken, advertenties en paginagebruik te begrijpen. Meta Pixel stuurt een PageView bij het laden, en een Lead-event pas na een bevestigde formulierinzending of een klik op de knop om je aan te melden voor het CRM, zonder contactgegevens. Google Analytics 4 draait op twee properties. Microsoft Clarity start nadat de pagina geladen is. Clarity schermt de chat, de nieuwsbrief en de academyformulieren af. Het contactformulier niet. Current, het eigen meetscript van de studio op perfomance.verkoop.studio, stuurt bij een lead alleen een formulier-id en de methode.',
-            'De FAQ-chat antwoordt in de browser vanuit de pagina’s van de site. Het gesprek wordt niet op de server van de studio bewaard. YouTube-video’s gebruiken het domein youtube-nocookie. De video bovenaan de homepage laadt automatisch en start zonder geluid. De speler bovenaan de Academy-pagina laadt pas als je op afspelen drukt. De andere video’s op de homepage laden met de pagina. De browser onthoudt de gekozen taal, de campagneherkomst voor een aanvraag, of het nieuwsbriefpaneel is weggeklikt, de staat van het academy-venster, en een sessievlag zodat dezelfde lead niet twee keer telt.',
+            'De site vraagt geen cookietoestemming voordat deze tools starten. Ze dienen om bezoeken, advertenties en paginagebruik te begrijpen. Meta Pixel stuurt een PageView bij het laden, en een Lead-event pas na een bevestigde formulierinzending of een klik op de knop om je aan te melden voor het CRM, zonder contactgegevens. Google Analytics 4 draait op twee properties. Microsoft Clarity start nadat de pagina geladen is. Clarity schermt de chat en de nieuwsbrief af. Het contactformulier niet. Current, het eigen meetscript van de studio op perfomance.verkoop.studio, stuurt bij een lead alleen een formulier-id en de methode.',
+            'De FAQ-chat antwoordt in de browser vanuit de pagina’s van de site. Het gesprek wordt niet op de server van de studio bewaard. YouTube-video’s gebruiken het domein youtube-nocookie. De video bovenaan de homepage laadt automatisch en start zonder geluid. De andere video’s op de homepage laden met de pagina. De browser onthoudt de gekozen taal, de campagneherkomst voor een aanvraag, of het nieuwsbriefpaneel is weggeklikt, en een sessievlag zodat dezelfde lead niet twee keer telt.',
           ],
           en: [
-            'The site does not ask for cookie consent before these tools run. They are there to understand visits, ads and how pages are used. Meta Pixel sends a PageView on load, and a Lead event only after a confirmed form capture or a click on the button to sign up for the CRM, without contact details. Google Analytics 4 runs on two properties. Microsoft Clarity starts after the page has loaded. Clarity masks the chat, the newsletter and the academy forms. It does not mask the contact form. Current, the studio’s own measurement script at perfomance.verkoop.studio, sends only a form id and the method with a lead.',
-            'The FAQ chat answers in the browser from the site’s own pages. The conversation is not stored on the studio’s server. YouTube videos use the youtube-nocookie domain. The video at the top of the homepage loads automatically and starts muted. The player at the top of the Academy page loads only after you press play. The other videos on the homepage load with the page. The browser stores the chosen language, the campaign source for an enquiry, whether the newsletter panel was dismissed, the academy popup state, and a session flag so the same lead is not counted twice.',
+            'The site does not ask for cookie consent before these tools run. They are there to understand visits, ads and how pages are used. Meta Pixel sends a PageView on load, and a Lead event only after a confirmed form capture or a click on the button to sign up for the CRM, without contact details. Google Analytics 4 runs on two properties. Microsoft Clarity starts after the page has loaded. Clarity masks the chat and the newsletter. It does not mask the contact form. Current, the studio’s own measurement script at perfomance.verkoop.studio, sends only a form id and the method with a lead.',
+            'The FAQ chat answers in the browser from the site’s own pages. The conversation is not stored on the studio’s server. YouTube videos use the youtube-nocookie domain. The video at the top of the homepage loads automatically and starts muted. The other videos on the homepage load with the page. The browser stores the chosen language, the campaign source for an enquiry, whether the newsletter panel was dismissed, and a session flag so the same lead is not counted twice.',
           ],
         },
       },
@@ -98,11 +85,11 @@ export const legalDocuments = {
         title: { nl: 'Bewaren en jouw rechten', en: 'Keeping data and your rights' },
         paragraphs: {
           nl: [
-            'Gegevens van een aanvraag of van de academy blijven bewaard zolang de studio nog opvolgt, en zolang dat nodig is om later een vraag over die aanvraag te beantwoorden. Nieuwsbriefgegevens blijven tot je uitschrijft of om verwijdering vraagt. Meetgegevens blijven volgens de instellingen van die tools.',
+            'Gegevens van een aanvraag blijven bewaard zolang de studio nog opvolgt, en zolang dat nodig is om later een vraag over die aanvraag te beantwoorden. Nieuwsbriefgegevens blijven tot je uitschrijft of om verwijdering vraagt. Meetgegevens blijven volgens de instellingen van die tools.',
             'Verkoop Studio deelt gegevens met Resend voor e-mail en contacten, met het eigen CRM wanneer een formulier gekoppeld is, met Meta, Google, Microsoft en Current voor de meting, en met YouTube wanneer een video laadt. Voor inzage, verbetering, verwijdering of bezwaar mail je stef@verkoop.studio. De studio antwoordt op dat verzoek. Je kunt ook een klacht indienen bij de Gegevensbeschermingsautoriteit in België.',
           ],
           en: [
-            'Enquiry and academy details are kept while the studio is still following up, and for as long as needed to answer a later question about that request. Newsletter details are kept until you unsubscribe or ask for deletion. Measurement data is kept under the settings of those tools.',
+            'Enquiry details are kept while the studio is still following up, and for as long as needed to answer a later question about that request. Newsletter details are kept until you unsubscribe or ask for deletion. Measurement data is kept under the settings of those tools.',
             'Verkoop Studio shares data with Resend for email and contacts, with its own CRM when a form is connected, with Meta, Google, Microsoft and Current for measurement, and with YouTube when a video loads. For access, correction, deletion or objection you email stef@verkoop.studio. The studio replies to that request. You can also complain to the Gegevensbeschermingsautoriteit in Belgium.',
           ],
         },

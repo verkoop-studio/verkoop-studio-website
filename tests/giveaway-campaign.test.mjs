@@ -27,8 +27,8 @@ test('an entry reaches the CRM under the campaign, an enquiry does not', () => {
   assert.equal(crmPayload(entry).campaign, GIVEAWAY_CAMPAIGN)
   assert.equal(crmPayload({ ...entry, form_id: 'audit-formulier' }).campaign, WEBSITE_CAMPAIGN)
   assert.equal(crmPayload({ ...entry, form_id: undefined }).campaign, WEBSITE_CAMPAIGN)
-  // An explicit campaign still wins, so the academy form keeps its own.
-  assert.equal(crmPayload(entry, { campaign: 'Verkoop Studio academy' }).campaign, 'Verkoop Studio academy')
+  // An explicit campaign still wins.
+  assert.equal(crmPayload(entry, { campaign: 'Verkoop Studio nieuwsbrief' }).campaign, 'Verkoop Studio nieuwsbrief')
 })
 
 test('the campaign is decided by the form, never by a visitor-supplied name', () => {

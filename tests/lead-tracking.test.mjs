@@ -61,18 +61,6 @@ test('previous GA receipt does not suppress a new Meta delivery', () => {
   assert.equal(f.calls.ga.length,0); assert.equal(f.calls.meta.length,1)
 })
 
-test('academy signup emits its own labelled Lead, once and without personal data', () => {
-  const f = fixture()
-  const academy = f.exports.trackAcademyConversion
-  academy(receipt, 'signup-9', 'academy-hero')
-  academy(receipt, 'signup-9', 'academy-hero')
-  academy({ ok: true }, 'bot', 'academy-hero')
-  assert.deepEqual(JSON.parse(JSON.stringify(f.calls)), {
-    ga: [['event', 'generate_lead', { send_to: 'G-VRKJP8K3SD', method: 'academy_signup', form_id: 'academy-hero' }]],
-    meta: [['trackSingle', '29297541076513579', 'Lead', { content_name: 'Meta Ads Academy aanmelding', form_id: 'academy-hero' }, { eventID: 'website_lead_academy_signup-9' }]],
-  })
-})
-
 test('newsletter signup emits distinguishable GA and Meta leads once without personal data', () => {
   const f = fixture()
   const signup = { ok: true, captured: ['newsletter_segment'], email: 'private@example.com', consent: 'private' }

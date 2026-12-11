@@ -11,7 +11,6 @@ import OverStef from './pages/OverStef'
 import Contact from './pages/Contact'
 import Pricing from './pages/Pricing'
 import LegalPage from './pages/LegalPage'
-import Academy from './pages/Academy'
 import GratisWebsite from './pages/GratisWebsite'
 import SalesCrm from './pages/SalesCrm'
 import Performance from './pages/Performance'
@@ -22,7 +21,6 @@ export default function App({ location }: { location?: string }) {
     <Router location={location ?? "/"}>
       <Routes>
         <Route element={<Layout />}>
-          <Route path="academy" element={<Academy />} />
           <Route index element={<Home />} />
           <Route path="blog" element={<Blog />} />
           <Route path="blog/:slug" element={<Blog />} />
