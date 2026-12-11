@@ -4,6 +4,7 @@ import { captureAttribution, trackEvent, trackLeadConversion, getGa4Context } fr
 import { useInView } from '../lib/useInView'
 import { useLang } from '../i18n/LanguageContext'
 import SuccessCheck from './brand/SuccessCheck'
+import BookingSlot from './booking/BookingSlot'
 import Burst from './brand/forms/Burst'
 import Field from './brand/forms/Field'
 import FieldError from './brand/forms/FieldError'
@@ -55,8 +56,8 @@ const COPY = {
     submitting: 'Even geduld…',
     submit: 'Verstuur je aanvraag',
     doneTitle: 'Bedankt.',
-    doneBody:
-      'Je aanvraag is goed ontvangen. We contacteren je binnen 24 uur via e-mail of telefoon om je doelen en de volgende stap te bespreken.',
+    doneReceived: 'Je aanvraag is goed ontvangen.',
+    doneBody: 'We contacteren je binnen 24 uur via e-mail of telefoon om je doelen en de volgende stap te bespreken.',
     errorNote:
       'Er ging iets mis bij het versturen. Probeer het opnieuw of mail rechtstreeks naar stef@verkoop.studio.',
   },
@@ -93,7 +94,8 @@ const COPY = {
     submitting: 'One moment…',
     submit: 'Send your enquiry',
     doneTitle: 'Thank you.',
-    doneBody: 'Your request has been received. We’ll contact you within 24 hours by email or phone to discuss your goals and the next step.',
+    doneReceived: 'Your request has been received.',
+    doneBody: 'We’ll contact you within 24 hours by email or phone to discuss your goals and the next step.',
     errorNote:
       'Something went wrong while sending. Please try again or email directly at stef@verkoop.studio.',
   },
@@ -284,7 +286,13 @@ export default function QualificationForm({ id = 'audit-formulier', compact = fa
       <Burst />
       <SuccessCheck />
       <h2>{t.doneTitle}</h2>
-      <p role="status">{t.doneBody}</p>
+      <p role="status">{t.doneReceived}</p>
+      {/* The lead is saved. The calendar is the next step; without it the old promise stands. */}
+      <BookingSlot
+        mode="known" formId={id} submissionId={submissionRef.current}
+        lead={{ naam: values.naam.trim(), email: values.email.trim(), telefoon: values.telefoon.trim() }}
+        fallback={<p>{t.doneBody}</p>}
+      />
     </motion.div>
   )
 

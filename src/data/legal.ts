@@ -23,7 +23,7 @@ export const legalDocuments = {
       nl: 'Privacybeleid van Verkoop Studio voor bezoekers en aanvragen op verkoop.studio.',
       en: 'Privacy policy of Verkoop Studio for visitors and enquiries on verkoop.studio.',
     },
-    updated: { nl: '1 november 2026', en: '1 November 2026' },
+    updated: { nl: '11 december 2026', en: '11 December 2026' },
     notice: {
       nl: 'Dit beleid gaat over bezoekers van verkoop.studio en over mensen die de studio schrijven. Het is niet het privacybeleid van de klanten van een klant.',
       en: 'This policy covers visitors to verkoop.studio and people who write to the studio. It is not the privacy policy of a client’s own customers.',
@@ -52,6 +52,21 @@ export const legalDocuments = {
           en: [
             'On /contact, name, email address, phone, goal and challenge are required. Company, website, available budget, channels, timing and an extra note are optional. A submission id, a form id, the language and the campaign source are sent too: UTM, the referrer, and a LinkedIn click id when there is one. When they are available, the Google Analytics client id and session id go with the enquiry. A hidden spam field does not count as a person’s data.',
             'You ask for an answer and for follow-up on a possible project, before a contract. The site says the studio replies within 24 hours by email or phone. Resend stores the contact in a segment, sends a notification to the studio and a confirmation to you, and starts a follow-up unless you have unsubscribed. The same enquiry also goes to the studio’s CRM when that connection is on.',
+          ],
+        },
+      },
+      {
+        title: { nl: 'Een gesprek boeken', en: 'Booking a call' },
+        paragraphs: {
+          nl: [
+            'Na een aanvraag, of op /gesprek, kun je zelf een moment kiezen voor een kennismaking. Daarvoor zijn je naam, e-mailadres en telefoonnummer nodig. Om de vrije momenten te tonen leest de site in de agenda van de studio alleen wanneer die bezet is.',
+            'Een geboekt gesprek wordt een afspraak in de Google Agenda van de studio, met je naam, e-mailadres en telefoonnummer. Google stuurt je een uitnodiging, met een link naar Google Meet wanneer die er is. Resend stuurt je een bevestiging en, wanneer het gesprek meer dan een dag later valt, de dag ervoor een herinnering. De studio krijgt een melding. Het gesprek komt als notitie in het CRM van de studio wanneer die koppeling aanstaat. Kent Resend je adres al van een aanvraag, dan staat daar ook dat er een gesprek is, zodat de opvolging daar rekening mee houdt.',
+            'Met de link in je bevestiging verplaats of annuleer je het gesprek. Die link zet een cookie die één uur blijft, zodat de pagina weet om welk gesprek het gaat. De cookie dient alleen daarvoor.',
+          ],
+          en: [
+            'After an enquiry, or on /gesprek, you can pick a time for an intro call yourself. That needs your name, email address and phone number. To show the free times, the site reads from the studio’s calendar only when it is busy.',
+            'A booked call becomes an appointment in the studio’s Google Calendar, with your name, email address and phone number. Google sends you an invitation, with a Google Meet link when there is one. Resend sends you a confirmation and, when the call is more than a day away, a reminder the day before. The studio gets a notification. The call is added as a note in the studio’s CRM when that connection is on. If Resend already knows your address from an enquiry, it also records there that a call exists, so the follow-up takes it into account.',
+            'With the link in your confirmation you move or cancel the call. That link sets a cookie that lasts one hour, so the page knows which call it is about. The cookie is used for nothing else.',
           ],
         },
       },
@@ -86,11 +101,11 @@ export const legalDocuments = {
         paragraphs: {
           nl: [
             'Gegevens van een aanvraag blijven bewaard zolang de studio nog opvolgt, en zolang dat nodig is om later een vraag over die aanvraag te beantwoorden. Nieuwsbriefgegevens blijven tot je uitschrijft of om verwijdering vraagt. Meetgegevens blijven volgens de instellingen van die tools.',
-            'Verkoop Studio deelt gegevens met Resend voor e-mail en contacten, met het eigen CRM wanneer een formulier gekoppeld is, met Meta, Google, Microsoft en Current voor de meting, en met YouTube wanneer een video laadt. Voor inzage, verbetering, verwijdering of bezwaar mail je stef@verkoop.studio. De studio antwoordt op dat verzoek. Je kunt ook een klacht indienen bij de Gegevensbeschermingsautoriteit in België.',
+            'Verkoop Studio deelt gegevens met Resend voor e-mail en contacten, met het eigen CRM wanneer een formulier gekoppeld is, met Google voor de afspraak en de uitnodiging wanneer je een gesprek boekt, met Meta, Google, Microsoft en Current voor de meting, en met YouTube wanneer een video laadt. Voor inzage, verbetering, verwijdering of bezwaar mail je stef@verkoop.studio. De studio antwoordt op dat verzoek. Je kunt ook een klacht indienen bij de Gegevensbeschermingsautoriteit in België.',
           ],
           en: [
             'Enquiry details are kept while the studio is still following up, and for as long as needed to answer a later question about that request. Newsletter details are kept until you unsubscribe or ask for deletion. Measurement data is kept under the settings of those tools.',
-            'Verkoop Studio shares data with Resend for email and contacts, with its own CRM when a form is connected, with Meta, Google, Microsoft and Current for measurement, and with YouTube when a video loads. For access, correction, deletion or objection you email stef@verkoop.studio. The studio replies to that request. You can also complain to the Gegevensbeschermingsautoriteit in Belgium.',
+            'Verkoop Studio shares data with Resend for email and contacts, with its own CRM when a form is connected, with Google for the appointment and the invitation when you book a call, with Meta, Google, Microsoft and Current for measurement, and with YouTube when a video loads. For access, correction, deletion or objection you email stef@verkoop.studio. The studio replies to that request. You can also complain to the Gegevensbeschermingsautoriteit in Belgium.',
           ],
         },
       },

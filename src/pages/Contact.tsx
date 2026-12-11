@@ -6,6 +6,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { caseHeadline, cases } from '../data/cases'
 import { STUDIO_PHONE, STUDIO_PHONE_LOCAL, whatsappHref } from '../data/contact'
 import { faqItems } from '../data/faq'
+import { introCallSteps, introCallTitle } from '../data/introCall'
 import { pricingTiers } from '../data/pricing'
 import FaqList from '../components/brand/FaqList'
 import { useArrive } from '../components/brand/useArrive'
@@ -29,8 +30,6 @@ const COPY = {
     platformBody: (name: string) => `Je wilt meer weten over ${name}. Deze platforms zijn gratis voor klanten van Verkoop Studio. Vertel ons waarvoor je het wilt gebruiken.`,
     reply: 'Je hoort binnen 24 uur van ons.',
     note: 'drie korte stappen :)',
-    callTitle: 'Wat er in het gesprek gebeurt',
-    call: [['Jij vertelt', 'Je deelt je doel en wat vandaag vastloopt.'], ['We kijken samen', 'We bespreken de kansen en wat eerst moet.'], ['Je krijgt een voorstel', 'Met de scope en het budget, zwart op wit.']],
     proof: 'Werk voor',
     routes: 'Rechtstreeks contact',
     where: 'Lochristi, België',
@@ -47,8 +46,6 @@ const COPY = {
     platformBody: (name: string) => `You’re interested in ${name}. These platforms are free for Verkoop Studio clients. Tell us how you would like to use it.`,
     reply: 'You’ll hear from us within 24 hours.',
     note: 'three short steps :)',
-    callTitle: 'What happens in the call',
-    call: [['You tell us', 'You share your goal and what is stuck today.'], ['We look together', 'We discuss the opportunities and what comes first.'], ['You get a proposal', 'With the scope and the budget, in writing.']],
     proof: 'Work for',
     routes: 'Direct contact',
     where: 'Lochristi, Belgium',
@@ -83,9 +80,9 @@ export default function Contact() {
             <p className="ct-context">{t.package[0]} <strong>{selectedPackage.name[lang]}</strong>. <TextLink to="/#groeipakketten">{t.package[1]}</TextLink></p>
           )}
           <motion.div className="ct-call" {...arrive(0.7)}>
-            <h2 className="ct-call-title">{t.callTitle}</h2>
+            <h2 className="ct-call-title">{introCallTitle[lang]}</h2>
             <ol>
-              {t.call.map(([title, line], i) => (
+              {introCallSteps[lang].map(([title, line], i) => (
                 <li key={title}><span className="ct-call-num">0{i + 1}</span><span><b>{title}</b>{line}</span></li>
               ))}
             </ol>

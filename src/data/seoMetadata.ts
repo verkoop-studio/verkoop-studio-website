@@ -17,6 +17,7 @@ export const seoMetadata: Record<string, Partial<Record<'nl' | 'en', Metadata>>>
     en: { title: 'Our marketing and development studio' },
   },
   '/contact': { nl: { title: 'Contact en projectaanvraag' }, en: { title: 'Contact us about your project' } },
+  '/gesprek': { nl: { title: 'Plan een kennismaking' }, en: { title: 'Book an intro call' } },
   '/gratis-website': {
     nl: { title: 'Gratis website voor één bedrijf' },
     en: { title: 'A free website for one business' },

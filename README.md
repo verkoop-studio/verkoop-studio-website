@@ -53,6 +53,26 @@ New contacts enter the CRM as Website / New, with qualification answers in notes
 
 Run `npm run test:crm` for mapping, authentication, oversized-input and failure-response checks. Never use real visitor addresses for automated delivery tests.
 
+## Booking a call
+
+A visitor picks a slot for an intro call in the studio's own calendar: as the last step of an enquiry form, or on `/gesprek`. The system is `server-booking.js`. It has no database. Google Calendar is the only store.
+
+- **Free slots** are the working hours minus what each host's calendar calls busy (`GET /api/booking/slots`). With more than one host, a slot is open while one of them is free, and the hosts take turns by day.
+- **A booking** is a calendar event in the host's calendar with the visitor as a guest (`POST /api/booking`). Google sends the invitation and adds a Meet link. Resend sends a confirmation, a reminder the day before, and a notification to the host and `LEAD_TO`. The CRM gets a note on the lead, plus the call as a `booking` object (kind, start, host), so a CRM that knows the field can set the stage and the next step. One address holds one upcoming call, and only the signed link can move it: an e-mail address alone proves nothing. New bookings are rationed per visitor (4 in ten minutes, 8 in a day) and for the whole site (20 in an hour), because a booking takes a slot and sends mail in the studio's name.
+- **Moving and cancelling** go through a signed link in the mails and in the invitation. `GET /api/booking/open` puts the link in an HttpOnly cookie for one hour and shows `/gesprek/wijzigen`, so the link never sits in a page address that analytics read.
+- **Switched off** (no `BOOKING_HOSTS`, no `BOOKING_SECRET`, or no Google credentials) every route answers 503, the forms show their old thank-you text, and `/gesprek` points to the contact form.
+
+Set it up once:
+
+1. In Google Cloud, enable the Google Calendar API and create an OAuth client of the type "Desktop app". Publish the consent screen. In "Testing" Google lets a refresh token expire after seven days.
+2. Put `GOOGLE_OAUTH_CLIENT_ID` and `GOOGLE_OAUTH_CLIENT_SECRET` in `.env`. Run `node scripts/booking-connect.mjs` and sign in as the person who takes the calls. The refresh token appears in the terminal. Do this once per host.
+3. Set `BOOKING_HOSTS`, `BOOKING_SECRET` and the two Google variables in Railway. `.env.example` has the format and the optional settings: hours, days, call length, notice and how far ahead.
+4. In Resend, create a number contact property `meeting_booked`. The booking sets it to 1 and a cancellation to 0, so the follow-up automation can skip a lead who has a call.
+
+Look at the pages without Google: `BOOKING_FAKE=1` with any `BOOKING_HOSTS` and `BOOKING_SECRET` uses a calendar in memory. It is ignored on Railway. Run `node --test tests/booking.test.mjs` for the slots, the links and the routes.
+
+Limits are in memory per server instance, and so is the lock that stops two visitors from taking one slot. Use shared storage before running more than one replica.
+
 ## Newsletter popup → Resend
 
 The compact NL/EN popup appears after 12 seconds, waits while visitors use another

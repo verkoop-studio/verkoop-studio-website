@@ -2,7 +2,9 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import express from 'express'
 import { readFileSync, existsSync } from 'node:fs'
-import { crmPayload, sendToCrm } from './server-crm.js'
+import { bookingCrmPayload, crmPayload, sendToCrm } from './server-crm.js'
+import { bookingConfig, bookingRouter, googleCalendar, memoryCalendar } from './server-booking.js'
+import { formatWhen } from './server-booking-mail.js'
 import { Resend } from 'resend'
 import { sendConfirmation } from './server-confirmation.js'
 import { captureLead } from './server-lead.js'
@@ -27,6 +29,12 @@ const {
   // Optional override for the confirmation ("thank you") sender. Defaults to
   // the verified domain sender below.
   LEAD_REPLY_FROM, // e.g. "Stef Keppens <stef@stefkeppens.be>"
+  // The booking system signs in to each host's Google Calendar with these.
+  GOOGLE_OAUTH_CLIENT_ID,
+  GOOGLE_OAUTH_CLIENT_SECRET,
+  // Local only: a calendar in memory, so the pages work without Google.
+  BOOKING_FAKE,
+  VITE_SITE_URL = 'https://verkoop.studio',
 } = process.env
 
 const resend = RESEND_API_KEY ? new Resend(RESEND_API_KEY) : null
@@ -57,6 +65,22 @@ app.use((req, res, next) => {
 })
 app.use(express.json({ limit: '32kb' }))
 app.use('/api/newsletter', newsletterRouter(resend))
+
+// Without its settings the booking system answers 503 and the forms keep their old thank-you screen.
+const booking = bookingConfig()
+const bookingCalendar = !booking ? null
+  : BOOKING_FAKE === '1' && !process.env.RAILWAY_ENVIRONMENT_ID ? memoryCalendar()
+  : GOOGLE_OAUTH_CLIENT_ID && GOOGLE_OAUTH_CLIENT_SECRET && booking.hosts.every(host => host.refreshToken)
+    ? googleCalendar({ clientId: GOOGLE_OAUTH_CLIENT_ID, clientSecret: GOOGLE_OAUTH_CLIENT_SECRET }) : null
+app.use('/api/booking', bookingRouter({
+  config: booking, calendar: bookingCalendar, resend, from: LEAD_REPLY_FROM || SENDER, notifyTo: LEAD_TO,
+  siteUrl: VITE_SITE_URL.replace(/\/$/, ''),
+  crm: CRM_INBOUND_URL && CRM_INBOUND_TOKEN
+    ? ({ kind, lead, host, start, ga4 }) => sendToCrm(
+      bookingCrmPayload({ kind, lead, hostName: host.name, hostEmail: host.email, start, when: formatWhen(start, 'nl'), ga4 }),
+      { url: CRM_INBOUND_URL, token: CRM_INBOUND_TOKEN })
+    : undefined,
+}))
 
 // Short bio links keep campaign attribution on the destination page.
 for (const [route, source] of [['/ig', 'instagram'], ['/fb', 'facebook'], ['/li', 'linkedin']]) {
@@ -137,7 +161,11 @@ app.post('/api/lead', async (req, res) => {
 })
 
 // Serve the same pre-rendered content to visitors and crawlers.
-const pageRoutes = new Set(JSON.parse(readFileSync(path.join(DIST, 'routes.json'), 'utf8')))
+const hiddenRoutesFile = path.join(DIST, 'routes-hidden.json')
+const pageRoutes = new Set([
+  ...JSON.parse(readFileSync(path.join(DIST, 'routes.json'), 'utf8')),
+  ...(existsSync(hiddenRoutesFile) ? JSON.parse(readFileSync(hiddenRoutesFile, 'utf8')) : []),
+])
 app.use((req, res) => {
   if (!['GET', 'HEAD'].includes(req.method)) return res.status(404).json({ error: 'not_found' })
   const pathname = req.path

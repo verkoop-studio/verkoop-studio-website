@@ -601,6 +601,8 @@
 .ct-book .hero-request { grid-area: panel; align-self: start; padding: clamp(22px, 3vw, 36px); border: 0; border-radius: 28px; background: #fff; box-shadow: 0 0 0 clamp(10px, 1.4vw, 18px) var(--vs-stone), 0 40px 80px -50px rgb(17 17 16 / 0.5); }
 .ct-book .vs-form-side { grid-area: preview; padding-top: 0; }
 .ct-book .vs-trail { display: none; }
+.gs-off { display: grid; gap: 16px; justify-items: start; color: var(--vs-ink-2); font-size: 16px; line-height: 1.5; }
+.gs-off p { margin: 0; }
 .ct-proof { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; padding-block: 22px clamp(60px, 8vw, 110px); border-top: 1px solid var(--vs-line); }
 .ct-proof-label { color: var(--vs-mute); font-size: 14px; }
 .ct-proof ul { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 0; padding: 0; list-style: none; }
