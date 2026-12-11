@@ -210,7 +210,7 @@ export default function SalesCrm() {
         </Reveal>
       </section>
 
-      <div ref={faq}><FaqList id="crm-faq" title={lang === 'nl' ? 'Veelgestelde vragen' : 'Frequently asked questions'} items={[faqItems[15], faqItems[14], faqItems[12]]} lang={lang} /></div>
+      <div ref={faq}><FaqList id="crm-faq" title={lang === 'nl' ? 'Veelgestelde vragen' : 'Frequently asked questions'} items={[faqItems[14], faqItems[13], faqItems[12]]} lang={lang} /></div>
 
       <section ref={final} className="pp-final" aria-labelledby="start-titel">
         <div className="vs-wrap">

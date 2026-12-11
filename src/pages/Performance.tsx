@@ -225,7 +225,7 @@ export default function Performance() {
 
       <WorksWith lang={lang} platforms={['meta', 'google', 'tiktok', 'chatgpt', 'shopify', 'wix', 'klaviyo', 'mailchimp', 'resend', 'perplexity']} />
 
-      <div ref={faq}><FaqList id="performance-faq" title={lang === 'nl' ? 'Veelgestelde vragen' : 'Frequently asked questions'} items={[faqItems[12], faqItems[15], faqItems[4]]} lang={lang} /></div>
+      <div ref={faq}><FaqList id="performance-faq" title={lang === 'nl' ? 'Veelgestelde vragen' : 'Frequently asked questions'} items={[faqItems[12], faqItems[14], faqItems[4]]} lang={lang} /></div>
 
       <section ref={final} id="starten" className="pp-final pp-form" aria-labelledby="starten-titel">
         <div className="vs-wrap">

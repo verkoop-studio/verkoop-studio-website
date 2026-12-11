@@ -4,8 +4,8 @@ import TextLink from '../brand/TextLink'
 import RollingNumber from '../brand/RollingNumber'
 
 const COPY = {
-  nl: { body: 'Groei in online omzet bij Pinacello. Campagnes, landingspagina’s en conversie verbonden tot één e-commerce verkoopmotor.', link: 'Lees de case' },
-  en: { body: 'Growth in online revenue at Pinacello. Campaigns, landing pages and conversion connected into one ecommerce sales engine.', link: 'Read the case' },
+  nl: { body: 'ROAS over 30 dagen bij Pinacello. Van bijna geen online omzet naar een vaste inkomstenbron, met campagnes, landingspagina’s en conversie in één e-commerce verkoopmotor.', link: 'Lees de case' },
+  en: { body: 'ROAS over 30 days at Pinacello. From almost no online revenue to a steady income stream, with campaigns, landing pages and conversion in one ecommerce sales engine.', link: 'Read the case' },
 }
 
 export default function ResultBand() {
@@ -15,7 +15,7 @@ export default function ResultBand() {
     <section className="vs-wrap" aria-label="Pinacello" style={{ paddingBottom: 'clamp(72px, 10vw, 128px)' }}>
       <div className="vs-result">
         <div className="vs-result-figure">
-          <RollingNumber value={120} prefix="+" suffix="%" />
+          <RollingNumber value={7.87} separator={lang === 'nl' ? ',' : '.'} />
         </div>
         <Reveal>
           <p className="vs-lead">{t.body}</p>

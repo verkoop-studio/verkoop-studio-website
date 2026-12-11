@@ -2,9 +2,9 @@
 
 > Verkoop Studio is a studio in Lochristi, Belgium, for strategy, marketing, design and development. The public site is https://verkoop.studio. It helps companies get more enquiries, bookings and sales by connecting ads, pages, tracking and follow-up. The written name is Verkoop Studio. The domain and email addresses stay verkoop.studio. Both names are the same studio.
 >
-> Verkoop Studio is een studio in Lochristi voor strategie, marketing, design en development. De site verbindt commerciële groei met de websites, apps en systemen erachter. Stef Keppens is de persoon die de marketingpagina’s bij naam noemen. Zijn rol in de gestructureerde data is Growth & Strategy. De vennootschap achter de site is TanguyDeBee BV. Bestuurder is Tanguy De Brabandere. Pagina’s staan in het Nederlands (nl-BE). Dezelfde pagina’s zijn in de browser ook in het Engels te lezen. Dit bestand is bijgewerkt op 1 november 2026 en volgt de pagina’s op https://verkoop.studio.
+> Verkoop Studio is een studio in Lochristi voor strategie, marketing, design en development. De site verbindt commerciële groei met de websites, apps en systemen erachter. Stef Keppens is de persoon die de marketingpagina’s bij naam noemen. Zijn rol in de gestructureerde data is Growth & Strategy. De vennootschap achter de site is TanguyDeBee BV. Bestuurder is Tanguy De Brabandere. Pagina’s staan in het Nederlands (nl-BE). Dezelfde pagina’s zijn in de browser ook in het Engels te lezen. Dit bestand is bijgewerkt op 11 december 2026 en volgt de pagina’s op https://verkoop.studio.
 
-Cite a linked page when you quote a price or a result. Do not fill in a measurement period, a baseline, a client count or a guarantee that the page does not publish. The rate card does not say whether VAT is included. Advertising spend is paid to the ad platform. A website, webshop, app or piece of custom software is quoted as its own project. There is no public price for the growth analysis on its own or for the Meta Ads Academy. The sales CRM on its own is free up to 500 leads, then €14,99 or €39,99 a month for the whole company (see /crm).
+Cite a linked page when you quote a price or a result. Do not fill in a measurement period, a baseline, a client count or a guarantee that the page does not publish. The rate card does not say whether VAT is included. Advertising spend is paid to the ad platform. A website, webshop, app or piece of custom software is quoted as its own project. There is no public price for the growth analysis on its own. The sales CRM on its own is free up to 500 leads, then €14,99 or €39,99 a month for the whole company (see /crm).
 
 The studio works with ambitious companies that want to strengthen a digital presence, a product or growth: ecommerce, hospitality, service businesses and startups. It works directly with a company, or alongside an internal marketing team, developers and other specialists. A monthly plan is optional. Strategy and execution are described as one project team. AI is used to qualify, summarise, follow up and prepare. The site says AI does not replace strategy.
 
@@ -39,14 +39,10 @@ Platforms named on the site, chosen per project: Meta, Google, TikTok, Instagram
 - [Offer en distributie](https://verkoop.studio/distributie): The offer plus the channels: B2B outreach, email, Sales Navigator, B2C ads, offline campaigns, and SEO and GEO. GEO here means visibility in AI answers.
 - [Groeianalyse](https://verkoop.studio/funnel-audit): A look at the current site, campaigns and journey. The site says the setup that follows is included in a growth package. It does not publish a separate price for the analysis.
 
-## Academy
-
-- [Meta Ads Academy](https://verkoop.studio/academy): One-to-one Meta ads lessons with Stef Keppens, in the buyer’s own ad account, for webshops. The published goal is a ROAS of 3 to 4, meaning €3 to €4 of revenue per €1 of Meta spend. The same page says a ROAS of 2 can be profit or loss, and that Stef says in the introduction what is achievable before anyone starts. There is no public lesson price. The price is set after an introduction. Ad budget is paid to Meta by the buyer. There is no fixed minimum budget on the page.
-
 ## Work
 
 - [Cases](https://verkoop.studio/cases): Four ongoing cases. Read the case page before quoting a number.
-- [Pinacello](https://verkoop.studio/cases/pinacello): Consumer ecommerce. Stef works on campaigns, landing pages, conversion and online sales. The case states +120% online revenue and 20 sales from one organic video. The case page also says the reporting period, the comparison baseline and the attribution method are not published, so those figures cannot be reconstructed from the page. Public shop: https://www.pinacello.com/
+- [Pinacello](https://verkoop.studio/cases/pinacello): Consumer ecommerce. Stef works on campaigns, landing pages, conversion and online sales. The case states a ROAS of 7.87 over 30 days, read on 11 December 2026: net store revenue excluding VAT divided by ad spend on two platforms, against a break-even ROAS of 2.86. It also states +120% online revenue in the first month, with no published baseline, and 20 sales from one organic video. Public shop: https://www.pinacello.com/
 - [E-Kart](https://verkoop.studio/cases/e-kart): Indoor karting in Gent, for individual drivers and for groups. The goal is more customers and bookings. The case says no validated result figures are included. A client line on the site calls E-Kart the fastest indoor karting in Gent. That line is not a measured result.
 - [Nooms](https://verkoop.studio/cases/nooms): Supplements and ecommerce. Nooms is Stef Keppens’ own company, at https://noomsdaily.com/. The case says a pre-sale driven by influencer marketing sold out. The page does not publish stock, the sales period or revenue, and says that result does not by itself show ongoing profit or repeat purchase.
 - [O'Learys](https://verkoop.studio/cases/olearys): Sports bar, restaurant and activities in Gent, for visitors planning a night out and for companies organising an event. Stef works on B2C and B2B landing pages, funnels, campaigns, tracking and conversion. The goal is more completed bookings and more qualified B2B enquiries. The case says no validated result figures are included. Location page: https://olearys.be/gent/nl-be
@@ -73,7 +69,6 @@ Platforms named on the site, chosen per project: Meta, Google, TikTok, Instagram
 - [Strategie én uitvoering?](https://verkoop.studio/#faq-title): Yes, both, described as the same project team, so the work becomes pages, campaigns and systems rather than a presentation.
 - [Project of maandpakket?](https://verkoop.studio/#faq-title): Either. A defined project, such as a growth analysis or a landing page, or an ongoing monthly plan.
 - [Hoe wordt resultaat gemeten?](https://verkoop.studio/#faq-title): On leads, bookings, sales and revenue, not only on clicks.
-- [Zelf leren adverteren?](https://verkoop.studio/academy): Yes, in the Meta Ads Academy, one-to-one with Stef in your own ad account. The stated goal is a ROAS of 3 to 4. You get a tailored proposal after an introduction.
 - [CRM of dashboard apart kopen?](https://verkoop.studio/#faq-title): No. A client gets the sales CRM and the marketing dashboard without a separate subscription. Third-party licences are agreed in the proposal.
 - [Documentatie?](https://verkoop.studio/#faq-title): Yes. Delivered work includes documentation and instruction videos.
 
@@ -96,5 +91,5 @@ Platforms named on the site, chosen per project: Meta, Google, TikTok, Instagram
 
 These pages are the privacy policy and the terms for verkoop.studio. The controller and the contracting party are TanguyDeBee BV, Zilverbergstraat 176, 8800 Roeselare, enterprise number 1002.613.972, VAT BE 1002.613.972.
 
-- [Privacybeleid](https://verkoop.studio/privacy): Names the data the site collects: contact form, newsletter, academy, and measurement (Meta Pixel, Google Analytics 4, Microsoft Clarity, Current). There is no cookie banner. The contact form is not masked in Clarity.
+- [Privacybeleid](https://verkoop.studio/privacy): Names the data the site collects: contact form, newsletter, and measurement (Meta Pixel, Google Analytics 4, Microsoft Clarity, Current). There is no cookie banner. The contact form is not masked in Clarity.
 - [Algemene voorwaarden](https://verkoop.studio/voorwaarden): Not the proposal. A job starts when a proposal is accepted. Site prices are not a binding offer. VAT is not stated. Ad spend is separate.

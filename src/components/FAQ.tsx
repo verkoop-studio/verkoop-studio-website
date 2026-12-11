@@ -8,7 +8,7 @@ import { FaqLede } from './brand/FaqList'
  * project or monthly, how a collaboration starts, measurement, cost, and the tools.
  * Every answer stays in the HTML in data order, so search engines still read all of them.
  */
-const FEATURED = new Set([0, 4, 10, 11, 12, 14, 15])
+const FEATURED = new Set([0, 4, 10, 11, 12, 13, 14])
 
 export default function FAQ() {
   const { lang } = useLang()

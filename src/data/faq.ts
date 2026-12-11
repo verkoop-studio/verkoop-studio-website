@@ -96,16 +96,6 @@ export const faqItems: FaqItem[] = [
     },
   },
   {
-    question: {
-      nl: 'Kan ik ook zelf leren adverteren, zonder maandpakket?',
-      en: 'Can I learn to advertise myself, without a monthly package?',
-    },
-    answer: {
-      nl: 'Ja. In de Meta Ads Academy van Verkoop Studio krijg je volledig 1-op-1 lessen met Stef, in je eigen advertentieaccount. Het doel: een ROAS van 3 tot 4, ook als je nog nooit hebt geadverteerd. Je meldt je aan via het formulier, Stef neemt contact op en je krijgt een voorstel op maat.',
-      en: 'Yes. In the Meta Ads Academy at Verkoop Studio you get fully one-on-one lessons with Stef, in your own ad account. The goal: a ROAS of 3 to 4, even if you have never advertised before. You sign up through the form, Stef gets in touch and you receive a tailored proposal.',
-    },
-  },
-  {
     question: { nl: 'Wat kost een samenwerking?', en: 'What does a collaboration cost?' },
     answer: {
       nl: 'Doorlopende samenwerkingen lopen via drie groeipakketten. €1.500 per maand dekt alles, behalve videoshoots. €2.500 per maand dekt ook videoshoots. €4.000 per maand dekt ook volledig social media management, met posts voor Instagram en TikTok. Het CRM, het marketingdashboard en de documentatie zitten in elk pakket. Scope, advertentiebudget en eventuele externe licenties leggen we vooraf vast in het voorstel.',

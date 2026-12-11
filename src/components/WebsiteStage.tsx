@@ -12,7 +12,7 @@ export default function WebsiteStage({ lang }: { lang: Lang }) {
       />
       <figcaption>
         <strong>Pinacello</strong>
-        <span>{lang === 'nl' ? '+120% online omzet' : '+120% online revenue'}</span>
+        <span>{lang === 'nl' ? 'ROAS 7,87 over 30 dagen' : 'ROAS 7.87 over 30 days'}</span>
       </figcaption>
     </figure>
   )

@@ -84,8 +84,8 @@ function Item({ link, lang, onClick, onPreview, tone = 0 }: { link: MenuLink; la
 }
 
 const PANEL_COPY = {
-  nl: { call: 'Plan een gesprek', whatsapp: 'WhatsApp', read: 'Lees de case', featured: 'Pinacello · online omzet', unsure: 'Niet zeker wat je nodig hebt?', unsureBody: 'Vraag je gratis groeiplan aan. We zeggen welke aanpak past.', unsureCta: 'Vraag je groeiplan', unsureNote: 'gratis, echt :)', bundled: 'CRM en dashboard zitten in elk maandpakket', bundledLink: 'Bekijk de pakketten', crmFact: 'Gratis tot 500 leads', perfFact: 'Vanaf €49 per maand', us: 'dit zijn wij :)' },
-  en: { call: 'Plan a call', whatsapp: 'WhatsApp', read: 'Read the case', featured: 'Pinacello · online revenue', unsure: 'Not sure what you need?', unsureBody: 'Ask for your free growth plan. We tell you which approach fits.', unsureCta: 'Get your growth plan', unsureNote: 'free, really :)', bundled: 'CRM and dashboard come with every monthly plan', bundledLink: 'See the plans', crmFact: 'Free up to 500 leads', perfFact: 'From €49 a month', us: 'this is us :)' },
+  nl: { call: 'Plan een gesprek', whatsapp: 'WhatsApp', read: 'Lees de case', figure: '7,87', featured: 'Pinacello · ROAS over 30 dagen', unsure: 'Niet zeker wat je nodig hebt?', unsureBody: 'Vraag je gratis groeiplan aan. We zeggen welke aanpak past.', unsureCta: 'Vraag je groeiplan', unsureNote: 'gratis, echt :)', bundled: 'CRM en dashboard zitten in elk maandpakket', bundledLink: 'Bekijk de pakketten', crmFact: 'Gratis tot 500 leads', perfFact: 'Vanaf €49 per maand', us: 'dit zijn wij :)' },
+  en: { call: 'Plan a call', whatsapp: 'WhatsApp', read: 'Read the case', figure: '7.87', featured: 'Pinacello · ROAS over 30 days', unsure: 'Not sure what you need?', unsureBody: 'Ask for your free growth plan. We tell you which approach fits.', unsureCta: 'Get your growth plan', unsureNote: 'free, really :)', bundled: 'CRM and dashboard come with every monthly plan', bundledLink: 'See the plans', crmFact: 'Free up to 500 leads', perfFact: 'From €49 a month', us: 'this is us :)' },
 }
 
 const GROUP_ICONS = [Megaphone, ShoppingBag, Sparkles]
@@ -111,7 +111,7 @@ function CasesPanel({ group, lang, onNavigate, item }: { group: MenuGroup; lang:
         })}
       </ul>
       <motion.div className="vs-mega-feature" variants={item}>
-        <p className="vs-mega-feature-figure">+120%</p>
+        <p className="vs-mega-feature-figure">{c.figure}</p>
         <p className="vs-mega-feature-label">{c.featured}</p>
         <Link to="/cases/pinacello" className="vs-mega-more" onClick={onNavigate}>{c.read}<Arrow size={15} /></Link>
       </motion.div>

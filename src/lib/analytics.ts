@@ -77,13 +77,6 @@ export function trackLeadConversion(receipt: { ok?: boolean; captured?: unknown;
   }
 }
 
-/** Academy signups are leads Stef follows up; they get their own label so ads can be judged separately. */
-export function trackAcademyConversion(receipt: { ok?: boolean; captured?: unknown }, submissionId: string, formId: string) {
-  if (typeof window === 'undefined' || !submissionId) return
-  if (receipt.ok !== true || !Array.isArray(receipt.captured) || !receipt.captured.includes('resend_contact')) return
-  sendLeadConversion(`academy_${submissionId}`, formId, 'academy_signup', 'Meta Ads Academy aanmelding')
-}
-
 /**
  * The CRM landing page sends people to sign up on crm.verkoop.studio, so this site
  * never sees a finished registration. It counts the click on "Start je CRM" as the

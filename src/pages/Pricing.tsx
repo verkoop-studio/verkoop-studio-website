@@ -72,7 +72,7 @@ const COPY = {
 }
 
 /** The pricing questions from faq.ts: cost, tools, project or monthly, documentation, a single website. */
-const PRICING_FAQ = [14, 15, 10, 16, 1]
+const PRICING_FAQ = [13, 14, 10, 15, 1]
 
 /** Two yes-or-no questions that point to a plan, following the plan differences in pricing.ts. */
 function Builder({ lang }: { lang: 'nl' | 'en' }) {

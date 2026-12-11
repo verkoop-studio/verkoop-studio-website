@@ -25,9 +25,9 @@ const COPY = {
     playLabel: 'Speel video af',
     close: 'Sluit video',
     work: 'Cases',
-    proofTitle: 'Pinacello · online omzet',
+    proofTitle: 'Pinacello · ROAS',
     proofChip: 'Echte cijfers',
-    proofRevenue: 'groei in online omzet',
+    proofRevenue: 'ROAS over 30 dagen',
     proofLink: 'Lees de case',
     formNote: 'helemaal gratis :)',
     videoHeading: 'Zo helpen we kmo’s groeien',
@@ -44,9 +44,9 @@ const COPY = {
     playLabel: 'Play video',
     close: 'Close video',
     work: 'Cases',
-    proofTitle: 'Pinacello · online revenue',
+    proofTitle: 'Pinacello · ROAS',
     proofChip: 'Real figures',
-    proofRevenue: 'growth in online revenue',
+    proofRevenue: 'ROAS over 30 days',
     proofLink: 'Read the case',
     formNote: 'completely free :)',
     videoHeading: 'How we help small businesses grow',
@@ -142,7 +142,7 @@ export default function HomeHero() {
               <Link to="/cases/pinacello" className="tx-win vs-proof-win hc-win">
                 <span className="tx-win-bar"><i /><i /><i /><b>{t.proofTitle}</b><em>{t.proofChip}</em></span>
                 <span className="vs-proof-body">
-                  <span className="vs-proof-figure"><RollingNumber value={120} prefix="+" suffix="%" /></span>
+                  <span className="vs-proof-figure"><RollingNumber value={7.87} separator={lang === 'nl' ? ',' : '.'} /></span>
                   <span className="vs-proof-caption">{t.proofRevenue}</span>
                   <span className="vs-proof-bars" aria-hidden="true">
                     {[28, 34, 31, 42, 48, 57, 63, 72].map((h, i) => <i key={i} style={{ height: `${h}%`, animationDelay: `${1.1 + i * 0.06}s` }} />)}
@@ -189,7 +189,7 @@ export default function HomeHero() {
       <section id="groeiplan" className="vs-wrap vs-plan-form" aria-label={lang === 'nl' ? 'Gratis groeiplan' : 'Free growth plan'}>
         <div className="vs-hero-form">
           <HandNote point="down-left" className="vs-hero-form-note">{t.formNote}</HandNote>
-          <HeroRequestForm kind="plan" />
+          <HeroRequestForm />
         </div>
       </section>
     </>

@@ -8,9 +8,6 @@ import { sendConfirmation } from './server-confirmation.js'
 import { captureLead } from './server-lead.js'
 import { sendOpenAiLead } from './server-openai-conversions.js'
 import { newsletterRouter } from './server-newsletter.js'
-import { academyRouter } from './server-academy.js'
-import { academyInfoRouter } from './server-academy-info.js'
-import { coachingEntryRouter } from './server-coaching-entry.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const DIST = path.join(__dirname, 'dist')
@@ -60,12 +57,6 @@ app.use((req, res, next) => {
 })
 app.use(express.json({ limit: '32kb' }))
 app.use('/api/newsletter', newsletterRouter(resend))
-app.use('/api/coaching-entry', coachingEntryRouter({ resend, from: SENDER, to: LEAD_TO }))
-app.use('/api/academy-info', academyInfoRouter({ resend, from: SENDER, to: LEAD_TO }))
-app.use('/api/academy', academyRouter({
-  resend, from: SENDER, to: LEAD_TO, replyFrom: LEAD_REPLY_FROM,
-  crmUrl: CRM_INBOUND_URL, crmToken: CRM_INBOUND_TOKEN,
-}))
 
 // Short bio links keep campaign attribution on the destination page.
 for (const [route, source] of [['/ig', 'instagram'], ['/fb', 'facebook'], ['/li', 'linkedin']]) {
@@ -151,6 +142,8 @@ app.use((req, res) => {
   if (!['GET', 'HEAD'].includes(req.method)) return res.status(404).json({ error: 'not_found' })
   const pathname = req.path
   if (pathname === '/over-stef' || pathname === '/over-stef/') return res.redirect(301, '/agency')
+  // The academy stopped in December 2026. Old links and ads land on the homepage.
+  if (pathname === '/academy' || pathname === '/academy/') return res.redirect(301, '/')
   if (pathname.length > 1 && pathname.endsWith('/') && pageRoutes.has(pathname.slice(0, -1))) {
     return res.redirect(301, pathname.slice(0, -1) + (req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : ''))
   }

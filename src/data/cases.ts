@@ -10,7 +10,7 @@ export const cases: CaseStudy[] = [
     slug: 'pinacello',
     name: 'Pinacello',
     sector: { nl: 'Consumer ecommerce', en: 'Consumer ecommerce' },
-    result: { nl: '+120% online omzet', en: '+120% online revenue' },
+    result: { nl: 'ROAS 7,87 over 30 dagen', en: 'ROAS 7.87 over 30 days' },
     status: 'ongoing',
     liveUrl: 'https://www.pinacello.com/',
     image: pinacello,
@@ -21,8 +21,8 @@ export const cases: CaseStudy[] = [
       en: '20 sales from one organic video. We focus on self-made products.',
     },
     summary: {
-      nl: '+120% online omzet bij Pinacello. Campagnes, landingspagina’s en conversie verbonden tot een ecommerce-verkoopmotor.',
-      en: '+120% online revenue at Pinacello. Campaigns, landing pages and conversion connected into an ecommerce sales engine.',
+      nl: 'ROAS 7,87 over 30 dagen bij Pinacello. Van bijna geen online omzet naar een vaste inkomstenbron, met campagnes, landingspagina’s en conversie in één ecommerce-verkoopmotor.',
+      en: 'ROAS 7.87 over 30 days at Pinacello. From almost no online revenue to a steady income stream, with campaigns, landing pages and conversion in one ecommerce sales engine.',
     },
     situation: {
       nl: 'Pinacello bouwt merkbekendheid op in een consumentenmarkt. De uitdaging is om die aandacht consequent te vertalen naar online verkoop, niet enkel naar bereik.',
@@ -57,8 +57,8 @@ export const cases: CaseStudy[] = [
       ],
     },
     measurement: {
-      nl: 'Pinacello behaalde 120% groei in online omzet.',
-      en: 'Pinacello achieved 120% growth in online revenue.',
+      nl: 'Over 30 dagen haalde Pinacello een ROAS van 7,87, bij een break-even ROAS van 2,86. In de eerste maand groeide de online omzet met 120%.',
+      en: 'Over 30 days Pinacello reached a ROAS of 7.87, against a break-even ROAS of 2.86. In the first month online revenue grew by 120%.',
     },
     objective: {
       nl: 'Aandacht voor het merk omzetten in meetbare ecommerce-omzet.',
