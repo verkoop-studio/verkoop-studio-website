@@ -46,16 +46,48 @@ export function crmPayload(body, { campaign = campaignForForm(body?.form_id) } =
     campaign,
     notes: fields.filter(([, value]) => text(value)).map(([label, value]) => `${label}: ${text(value)}`).join('\n'),
   }
-  // Only structured, Google-generated identifiers cross the server bridge.
-  if (typeof body.ga4?.clientId === 'string' && /^\d{1,20}\.\d{1,20}$/.test(body.ga4.clientId)) {
-    payload.ga4 = { clientId: body.ga4.clientId }
-    if (typeof body.ga4.sessionId === 'string' && /^\d{1,20}$/.test(body.ga4.sessionId)) payload.ga4.sessionId = body.ga4.sessionId
-  }
+  const ga4 = ga4Ids(body.ga4)
+  if (ga4) payload.ga4 = ga4
   if (text(body.website)) payload.website = text(body.website)
   // Fail visibly instead of silently losing part of the enquiry.
   for (const [key, limit] of Object.entries({company:200,contactName:200,email:200,phone:60,website:300,notes:4000})) {
     if ((payload[key]?.length ?? 0) > limit) throw new Error(`field_too_long:${key}`)
   }
+  return payload
+}
+
+/**
+ * What the CRM is told about a call: the lead, and one line for the activity
+ * log. The intake matches an existing lead by e-mail and adds the line there.
+ */
+/** Only structured, Google-generated identifiers cross the server bridge. */
+function ga4Ids(ga4) {
+  if (typeof ga4?.clientId !== 'string' || !/^\d{1,20}\.\d{1,20}$/.test(ga4.clientId)) return null
+  const ids = { clientId: ga4.clientId }
+  if (typeof ga4.sessionId === 'string' && /^\d{1,20}$/.test(ga4.sessionId)) ids.sessionId = ga4.sessionId
+  return ids
+}
+
+/**
+ * A booked, moved or cancelled call for the CRM. `booking` lets the CRM set the stage and the
+ * next step; a CRM that does not know the field yet ignores it and keeps the note line.
+ */
+export function bookingCrmPayload({ kind, lead, hostName, hostEmail, start, when, ga4 }) {
+  const line = {
+    booked: `Gesprek geboekt: ${when} met ${hostName}`,
+    moved: `Gesprek verplaatst naar ${when} met ${hostName}`,
+    cancelled: `Gesprek geannuleerd (was ${when} met ${hostName})`,
+  }[kind]
+  if (!line) throw new Error('unknown_booking_kind')
+  const payload = {
+    company: lead.naam, contactName: lead.naam, email: lead.email, phone: lead.telefoon,
+    campaign: campaignForForm(lead.form_id),
+    notes: [line, lead.form_id ? `Formulier: ${lead.form_id}` : 'Formulier: gesprek', `Taal: ${lead.lang}`].join('\n'),
+    booking: { kind, start: new Date(start).toISOString(), hostName, ...(hostEmail ? { hostEmail } : {}) },
+  }
+  // Someone who books on /gesprek sent no form first, so the CRM gets the measurement ids here.
+  const ids = ga4Ids(ga4)
+  if (ids) payload.ga4 = ids
   return payload
 }
 

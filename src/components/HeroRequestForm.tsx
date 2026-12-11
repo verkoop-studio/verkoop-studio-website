@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { useLang } from '../i18n/LanguageContext'
 import { captureAttribution, getGa4Context, trackEvent, trackLeadConversion } from '../lib/analytics'
 import SuccessCheck from './brand/SuccessCheck'
+import BookingSlot from './booking/BookingSlot'
 import Burst from './brand/forms/Burst'
 import Field from './brand/forms/Field'
 import FormProgress from './brand/forms/FormProgress'
@@ -95,7 +96,12 @@ export default function HeroRequestForm({ onSuccess }: { onSuccess?: (name: stri
             <Burst />
             <SuccessCheck />
             <h2 id={`${formId}-title`}>{nl ? 'Je aanvraag is binnen.' : 'Your request is in.'}</h2>
-            <p role="status">{success}</p>
+            {/* The lead is saved. The calendar is the next step; without it the old promise stands. */}
+            <BookingSlot
+              mode="known" formId={formId} submissionId={submissionId.current}
+              lead={{ naam: values.naam.trim(), email: values.email.trim(), telefoon: values.telefoon.trim() }}
+              fallback={<p role="status">{success}</p>}
+            />
           </motion.div>
         ) : (
           <motion.div key="form" exit={reduce ? undefined : { rotateX: 70, opacity: 0, y: -10 }} transition={{ duration: 0.3 }} style={{ transformOrigin: '50% 100%' }}>

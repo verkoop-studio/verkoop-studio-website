@@ -18,6 +18,7 @@ export type TrackingEvent =
   | 'form_abandoned'
   | 'form_submitted'
   | 'calendar_opened'
+  | 'booking_slot_chosen'
   | 'meeting_booked'
   | 'proposal_sent'
   | 'project_won'

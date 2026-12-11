@@ -14,6 +14,7 @@ import LegalPage from './pages/LegalPage'
 import GratisWebsite from './pages/GratisWebsite'
 import SalesCrm from './pages/SalesCrm'
 import Performance from './pages/Performance'
+import Gesprek from './pages/Gesprek'
 
 export default function App({ location }: { location?: string }) {
   const Router = location ? StaticRouter : BrowserRouter
@@ -51,6 +52,8 @@ export default function App({ location }: { location?: string }) {
           <Route path="software" element={<ServicePage slug="software" />} />
           <Route path="over-stef" element={<OverStef />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="gesprek" element={<Gesprek />} />
+          <Route path="gesprek/wijzigen" element={<Gesprek manage />} />
           <Route path="prijzen" element={<Pricing />} />
           <Route path="privacy" element={<LegalPage slug="privacy" />} />
           <Route path="voorwaarden" element={<LegalPage slug="terms" />} />

@@ -1,0 +1,50 @@
+/* The booking calendar. Loaded with the calendar itself, so it never counts against the inlined page styles. */
+
+.vs-book { display: flex; flex-direction: column; gap: 12px; width: 100%; min-width: 0; text-align: left; animation: vs-book-in 0.45s var(--vs-ease) both; }
+@keyframes vs-book-in { from { opacity: 0; translate: 0 10px; } }
+.vs-book-title { margin: 0; font: 500 clamp(20px, 1.8vw, 24px)/1.15 var(--font-display); letter-spacing: -0.02em; color: var(--vs-ink); }
+.vs-book-sub { margin: 0; color: var(--vs-mute); font-size: 14px; line-height: 1.5; }
+.vs-book-lead { margin: 0; color: var(--vs-ink-2); font-size: 16px; line-height: 1.5; }
+.vs-book-when { margin: 0; color: var(--vs-ink); font-size: 17px; font-weight: 600; line-height: 1.4; }
+.vs-book-note { margin: 0; color: var(--vs-mute); font-size: 13px; line-height: 1.5; }
+.vs-book-note a, .vs-book-link { color: var(--vs-ink); text-decoration: underline; text-decoration-color: var(--vs-line); text-underline-offset: 3px; transition: color 0.2s ease, text-decoration-color 0.2s ease; }
+.vs-book-note a:hover, .vs-book-link:hover { color: var(--vs-blue); text-decoration-color: currentColor; }
+.vs-book-link { align-self: flex-start; font-size: 15px; font-weight: 500; }
+
+/* Days: one row that scrolls sideways on a narrow card. */
+.vs-book-days { display: flex; gap: 8px; margin-inline: -4px; padding: 4px; overflow-x: auto; scrollbar-width: thin; scroll-snap-type: x proximity; }
+.vs-book-day { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 58px; padding: 10px 8px; border: 1px solid var(--vs-line); border-radius: 14px; background: var(--vs-paper); color: var(--vs-ink); font: 500 12px/1.2 var(--font-sans); cursor: pointer; scroll-snap-align: start; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+.vs-book-day span { color: var(--vs-mute); text-transform: lowercase; transition: color 0.2s ease; }
+.vs-book-day b { font: 500 20px/1.1 var(--font-display); }
+.vs-book-day:hover { border-color: var(--vs-ink); }
+.vs-book-day[aria-pressed='true'] { border-color: var(--vs-ink); background: var(--vs-ink); color: var(--vs-paper); }
+.vs-book-day[aria-pressed='true'] span { color: #c9c6bf; }
+
+/* Times */
+.vs-book-times { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+.vs-book-time { min-height: 44px; border: 1px solid var(--vs-line); border-radius: 12px; background: var(--vs-paper); color: var(--vs-ink); font: 500 15px/1 var(--font-sans); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+.vs-book-time:hover { border-color: var(--vs-ink); }
+.vs-book-time[aria-pressed='true'] { border-color: var(--vs-blue); background: var(--vs-blue); color: #fff; }
+.vs-book-day:focus-visible, .vs-book-time:focus-visible, .vs-book-quiet:focus-visible, .vs-book-danger:focus-visible { outline: 2px solid var(--vs-blue); outline-offset: 2px; }
+.vs-book-day:disabled, .vs-book-time:disabled { cursor: default; opacity: 0.6; }
+
+.vs-book-form { display: flex; flex-direction: column; gap: 12px; margin: 0; }
+.vs-book-fields { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; animation: vs-book-in 0.35s var(--vs-ease) both; }
+.vs-book-skeleton { height: 148px; border-radius: 14px; background: linear-gradient(90deg, var(--vs-stone) 0%, var(--vs-paper) 50%, var(--vs-stone) 100%); background-size: 200% 100%; animation: vs-book-wait 1.4s linear infinite; }
+@keyframes vs-book-wait { to { background-position: -200% 0; } }
+
+.vs-book-cancel { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding-top: 12px; border-top: 1px solid var(--vs-line); }
+.vs-book-quiet, .vs-book-danger { min-height: 44px; padding: 0 4px; border: 0; background: none; font: 500 15px/1 var(--font-sans); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.vs-book-quiet { color: var(--vs-ink-2); text-decoration-color: var(--vs-line); }
+.vs-book-quiet:hover { color: var(--vs-ink); }
+.vs-book-danger { color: #8a2a12; }
+
+.vs-book-done { gap: 8px; }
+
+/* Under a form's thank-you: a line sets the next step apart. */
+.vs-form-success .vs-book { margin-top: 14px; padding-top: 18px; border-top: 1px solid var(--vs-line); }
+
+@media (prefers-reduced-motion: reduce) {
+  .vs-book, .vs-book-fields, .vs-book-skeleton { animation: none; }
+  .vs-book-day, .vs-book-day span, .vs-book-time { transition: none; }
+}
