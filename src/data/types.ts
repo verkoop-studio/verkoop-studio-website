@@ -51,6 +51,8 @@ export interface CaseStudy {
   comingSoon?: boolean
   unavailable?: boolean
   liveUrl?: string
+  /** One line about the client with a named link to liveUrl, in place of the generic "View the website". */
+  liveNote?: { text: Record<Lang, string>; link: Record<Lang, string> }
 }
 
 export interface ProcessStep {

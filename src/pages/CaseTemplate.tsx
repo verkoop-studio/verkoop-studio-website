@@ -307,7 +307,8 @@ export default function CaseTemplate({ c, content: k }: { c: CaseStudy; content:
           )}
           {c.liveUrl && (
             <p className="cs-window-link">
-              <a className="vs-textlink vs-textlink--arrow" href={c.liveUrl} target="_blank" rel="noopener noreferrer">{t.site}<Arrow direction="up-right" size={15} /></a>
+              {c.liveNote && <>{c.liveNote.text[lang]} </>}
+              <a className="vs-textlink vs-textlink--arrow" href={c.liveUrl} target="_blank" rel="noopener noreferrer">{c.liveNote ? c.liveNote.link[lang] : t.site}<Arrow direction="up-right" size={15} /></a>
             </p>
           )}
         </section>

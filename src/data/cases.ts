@@ -13,6 +13,10 @@ export const cases: CaseStudy[] = [
     result: { nl: 'ROAS 7,87 over 30 dagen', en: 'ROAS 7.87 over 30 days' },
     status: 'ongoing',
     liveUrl: 'https://www.pinacello.com/',
+    liveNote: {
+      text: { nl: 'Pinacello maakt ambachtelijke likeuren in Dilbeek, zoals Cococello en IVOIR.', en: 'Pinacello makes craft liqueurs in Dilbeek, Belgium, such as Cococello and IVOIR.' },
+      link: { nl: 'Bekijk de likeuren van Pinacello', en: 'See the Pinacello liqueurs' },
+    },
     image: pinacello,
     video: '/videos/ads/pinacello-personal.mp4',
     videoPoster: '/images/ads/pinacello-personal.jpg',
